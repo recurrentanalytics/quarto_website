@@ -25,6 +25,9 @@
   var CROSS_MS = 14000;               // the cyclone's life: spin up, drift, die down
   var HOLD_MS = 3500;                 // a block stays grey this long, then recovers in turn
 
+  // theme-cookie.js puts an in-memory stand-in in place of blocked storage; storms stay off then,
+  // as before (otherwise every page would count as a first visit).
+  if (window.racStorageFallback) { state.status = 'off (storage blocked)'; return; }
   try {
     localStorage.getItem(PREF);
     sessionStorage.getItem(DONE);
@@ -38,10 +41,12 @@
     return null;
   }
   var on = state.on = store('localStorage', PREF) !== 'off';
-  // When this browser first saw the site: the first storm never comes in its first 40 s,
-  // also across reloads and pages.
-  var firstSeen = Number(store('localStorage', SEEN));
-  if (!(firstSeen > 1e12)) { firstSeen = Date.now(); store('localStorage', SEEN, String(firstSeen)); }
+  // When this tab first saw the site: the first storm never comes in its first 40 s, also
+  // across reloads and pages. Kept in sessionStorage, so it ends with the tab, as the privacy
+  // page says (2026-12-01); an older lasting copy in localStorage is removed.
+  var firstSeen = Number(store('sessionStorage', SEEN));
+  if (!(firstSeen > 1e12)) { firstSeen = Date.now(); store('sessionStorage', SEEN, String(firstSeen)); }
+  try { localStorage.removeItem(SEEN); } catch (e) { /* ignore */ }
 
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);

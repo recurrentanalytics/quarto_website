@@ -52,6 +52,8 @@ document.addEventListener('DOMContentLoaded', function() {
   function createBreadcrumbs() {
     const path = window.location.pathname;
     if (path === '/' || path === '/index.html') return;
+    // A bare page (404, front matter body-classes: rac-bare) has none: its address is any address.
+    if (document.body.classList.contains('rac-bare')) return;
 
     const pathParts = path.split('/').filter(p => p && p !== 'index.html');
     const breadcrumbContainer = document.createElement('nav');
@@ -566,6 +568,65 @@ document.addEventListener('DOMContentLoaded', function() {
   window.addEventListener('keydown', handleGraphKeyboard);
 
 
+  // Labels on the maps (audit 2026-12-01, item 9). Only the section pages carry a label, plus
+  // the current page and, on hover or tap, a page and its direct neighbours. A label that would
+  // overlap one already placed stays hidden (the first in the list wins), and labels are kept
+  // inside the frame. Phones label only the five main sections.
+  const MAIN_PATHS = ['/', '/work/', '/projects/livelines.html', '/notes/', '/about.html'];
+  function isSectionNode(n) {
+    return n.cat === 'nav' || n.cat === 'livelines' || /^\/[^/]+\/$/.test(n.path);
+  }
+  function isPhoneMap() { return window.matchMedia('(max-width: 767.98px)').matches; }
+  function shortLabel(s, max) {
+    return s.length > max ? s.slice(0, max - 1).replace(/[\s,:;·-]+$/, '') + '…' : s;
+  }
+  // Scale and move the laid-out nodes into the frame [x0, x1] x [y0, y1] (each axis on its
+  // own, never enlarged more than maxScale), so no node sits on or beyond the edge.
+  function fitNodes(nodes, x0, y0, x1, y1, maxScale) {
+    if (!nodes.length) return;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    nodes.forEach(n => {
+      minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+      minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+    });
+    const sx = Math.min(maxScale, (x1 - x0) / Math.max(1, maxX - minX));
+    const sy = Math.min(maxScale, (y1 - y0) / Math.max(1, maxY - minY));
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, mx = (minX + maxX) / 2, my = (minY + maxY) / 2;
+    nodes.forEach(n => { n.x = cx + (n.x - mx) * sx; n.y = cy + (n.y - my) * sy; });
+  }
+  // Show the labels of `order` (node ids, most important first) where they fit; hide the rest.
+  function placeLabels(groups, order, width) {
+    const byId = new Map();
+    groups.each(function(d) { byId.set(String(d.id), { el: this, d: d }); });
+    groups.select('text').style('display', 'none').attr('dx', 0);
+    const placed = [];
+    const seen = new Set();
+    order.forEach(id => {
+      const key = String(id);
+      if (seen.has(key)) return;
+      seen.add(key);
+      const hit = byId.get(key);
+      const t = hit && hit.el.querySelector('text');
+      if (!t) return;
+      t.style.display = '';
+      const b = t.getBBox();
+      let x = hit.d.x + b.x;
+      let dx = 0;
+      if (width) {
+        if (x < 4) dx = 4 - x;
+        else if (x + b.width > width - 4) dx = width - 4 - b.width - x;
+      }
+      x += dx;
+      const r = { x: x - 3, y: hit.d.y + b.y - 1, w: b.width + 6, h: b.height + 2 };
+      if (placed.some(p => r.x < p.x + p.w && p.x < r.x + r.w && r.y < p.y + p.h && p.y < r.y + r.h)) {
+        t.style.display = 'none';
+        return;
+      }
+      t.setAttribute('dx', dx);
+      placed.push(r);
+    });
+  }
+
   // Render mini-graph in sidebar immediately using D3-force
   function renderMiniGraph() {
     const container = document.getElementById('mini-graph-container');
@@ -611,13 +672,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // Run simulation synchronously for static layout
     for (let i = 0; i < 100; i++) simulation.tick();
 
-    // Clamp positions (except current node which stays fixed)
-    nodes.forEach(n => {
-      if (n.id !== currentId) {
-      n.x = Math.max(15, Math.min(width - 15, n.x));
-      n.y = Math.max(15, Math.min(height - 15, n.y));
-      }
-    });
+    // Into a padded frame: no node on the edge. The home page's large pane (its "Map"
+    // section) leaves room for the labels of the main sections.
+    const labelled = !!container.closest('.rac-graph-slot');
+    if (labelled) fitNodes(nodes, 24, 18, width - 24, height - 30, 1.6);
+    else fitNodes(nodes, 12, 12, width - 12, height - 12, 1.4);
 
     // Release fixed position after simulation
     if (currentNode) {
@@ -646,6 +705,15 @@ document.addEventListener('DOMContentLoaded', function() {
       .attr('r', d => d.id === currentId ? 6 : (connectedNodes.has(d.id) ? 4 : 3))
       .attr('fill', d => d.id === currentId ? 'var(--bs-primary)' : (catColors[d.cat] || 'var(--bs-secondary)'))
       .attr('class', d => 'graph-node' + (d.id === currentId ? ' current' : ''));
+
+    if (labelled) {
+      nodeGroups.append('text')
+        .attr('class', 'mini-graph-label')
+        .attr('y', 16)
+        .text(d => shortLabel(d.label, 22));
+      const order = [currentId].concat(nodes.filter(n => MAIN_PATHS.includes(n.path)).map(n => n.id));
+      placeLabels(nodeGroups, order, width);
+    }
 
     // Tooltip on hover
     const tooltip = d3.select(container).append('div')
@@ -913,6 +981,7 @@ document.addEventListener('DOMContentLoaded', function() {
       target: String(l.target)
     }));
 
+    const phone = isPhoneMap();
     const simulation = d3.forceSimulation(filteredNodes)
       .force('link', d3.forceLink(validLinks).id(d => String(d.id)).distance(80))
       .force('charge', d3.forceManyBody().strength(-200))
@@ -923,65 +992,31 @@ document.addEventListener('DOMContentLoaded', function() {
     // Run simulation synchronously
     for (let i = 0; i < 150; i++) simulation.tick();
 
-    // Clamp positions (except current node which stays fixed at center)
-    filteredNodes.forEach(n => {
-      if (String(n.id) !== String(currentId)) {
-      n.x = Math.max(50, Math.min(width - 50, n.x));
-      n.y = Math.max(50, Math.min(height - 50, n.y));
-      }
+    // Into a padded frame (room for a label under the lowest node), so no node sits on the
+    // edge or outside it (phones: also above the tapped page's name bar). The current page is
+    // no longer pinned to the middle.
+    if (currentNode) { currentNode.fx = null; currentNode.fy = null; }
+    fitNodes(filteredNodes, phone ? 28 : 64, 28, width - (phone ? 28 : 64), height - (phone ? 72 : 40), 2.4);
+
+    // Each node's direct neighbours (within the nodes shown).
+    const neighbours = new Map(filteredNodes.map(n => [String(n.id), new Set()]));
+    validLinks.forEach(l => {
+      const s = String(l.source.id), t = String(l.target.id);
+      if (neighbours.has(s) && neighbours.has(t)) { neighbours.get(s).add(t); neighbours.get(t).add(s); }
     });
 
-    // Keep current node at center (don't release fixed position)
-    // This ensures it stays centered even if simulation continues
-    if (currentNode) {
-      currentNode.fx = centerX;
-      currentNode.fy = centerY;
-    }
-
     // Draw links with path highlighting (inside the g group for zoom/pan)
-    // After simulation, D3 mutates validLinks: source/target are now node objects
-    g.selectAll('line.graph-link')
+    // After the simulation, source and target are node objects.
+    const linkSel = g.selectAll('line.graph-link')
       .data(validLinks)
       .join('line')
-      .attr('class', 'graph-link')
-      .attr('x1', d => {
-        // After simulation, source/target are node objects with x/y properties
-        if (d.source && typeof d.source === 'object' && typeof d.source.x === 'number') {
-          return d.source.x;
-        }
-        // Fallback: find node by ID if source is still a string
-        const sourceId = typeof d.source === 'object' ? d.source.id : d.source;
-        const sourceNode = filteredNodes.find(n => String(n.id) === String(sourceId));
-        return sourceNode && typeof sourceNode.x === 'number' ? sourceNode.x : 0;
-      })
-      .attr('y1', d => {
-        if (d.source && typeof d.source === 'object' && typeof d.source.y === 'number') {
-          return d.source.y;
-        }
-        const sourceId = typeof d.source === 'object' ? d.source.id : d.source;
-        const sourceNode = filteredNodes.find(n => String(n.id) === String(sourceId));
-        return sourceNode && typeof sourceNode.y === 'number' ? sourceNode.y : 0;
-      })
-      .attr('x2', d => {
-        if (d.target && typeof d.target === 'object' && typeof d.target.x === 'number') {
-          return d.target.x;
-        }
-        const targetId = typeof d.target === 'object' ? d.target.id : d.target;
-        const targetNode = filteredNodes.find(n => String(n.id) === String(targetId));
-        return targetNode && typeof targetNode.x === 'number' ? targetNode.x : 0;
-      })
-      .attr('y2', d => {
-        if (d.target && typeof d.target === 'object' && typeof d.target.y === 'number') {
-          return d.target.y;
-        }
-        const targetId = typeof d.target === 'object' ? d.target.id : d.target;
-        const targetNode = filteredNodes.find(n => String(n.id) === String(targetId));
-        return targetNode && typeof targetNode.y === 'number' ? targetNode.y : 0;
-      })
+      .attr('x1', d => d.source.x)
+      .attr('y1', d => d.source.y)
+      .attr('x2', d => d.target.x)
+      .attr('y2', d => d.target.y)
       .attr('class', d => {
-        // Get IDs from node objects (after simulation) or fallback to string IDs
-        const sourceId = d.source && typeof d.source === 'object' ? String(d.source.id) : String(d.source);
-        const targetId = d.target && typeof d.target === 'object' ? String(d.target.id) : String(d.target);
+        const sourceId = String(d.source.id);
+        const targetId = String(d.target.id);
         const bothConnected = connectedNodes.has(sourceId) && connectedNodes.has(targetId);
         const bothInPath = pathNodes.has(sourceId) && pathNodes.has(targetId);
         return 'graph-link' + (bothConnected ? ' connected' : '') + (bothInPath ? ' path' : '');
@@ -995,14 +1030,18 @@ document.addEventListener('DOMContentLoaded', function() {
         const isCurrent = d.id === currentId;
         const isConnected = connectedNodes.has(d.id);
         const isInPath = pathNodes.has(d.id);
-        return 'graph-node' + 
-          (isCurrent ? ' current' : '') + 
+        return 'graph-node' +
+          (isCurrent ? ' current' : '') +
           (isConnected ? ' connected' : '') +
           (isInPath ? ' path' : '');
       })
       .attr('transform', d => `translate(${d.x},${d.y})`)
-      .style('cursor', 'pointer')
-      .on('click', (event, d) => { window.location.href = d.path; });
+      .style('cursor', 'pointer');
+
+    // A larger, invisible target around each dot for fingers.
+    nodeGroups.append('circle')
+      .attr('class', 'graph-hit')
+      .attr('r', phone ? 18 : 12);
 
     nodeGroups.append('circle')
       .attr('r', d => {
@@ -1013,8 +1052,6 @@ document.addEventListener('DOMContentLoaded', function() {
       })
       .attr('fill', d => {
         if (d.id === currentId) return '#20B2AA';  /* True Teal */
-        if (connectedNodes.has(d.id)) return catColors[d.cat] || 'var(--bs-secondary)';
-        if (pathNodes.has(d.id)) return catColors[d.cat] || 'var(--bs-secondary)';
         return catColors[d.cat] || 'var(--bs-secondary)';
       })
       .attr('opacity', d => {
@@ -1026,8 +1063,63 @@ document.addEventListener('DOMContentLoaded', function() {
 
     nodeGroups.append('text')
       .attr('y', 20)
-      .text(d => d.label);
+      .text(d => shortLabel(d.label, phone ? 24 : 34));
+    nodeGroups.append('title').text(d => d.label);
 
+    // Which labels show: few nodes (a filter or a search) all of them; else the sections
+    // (phones: the five main ones) and the current page; with a focus, that page and its
+    // neighbours first.
+    const few = filteredNodes.length <= 10;
+    const base = filteredNodes
+      .filter(n => few || (phone ? MAIN_PATHS.includes(n.path) : isSectionNode(n)))
+      .sort((a, b) => MAIN_PATHS.includes(b.path) - MAIN_PATHS.includes(a.path))
+      .map(n => String(n.id));
+    let focusId = null;
+    function showLabels() {
+      const near = focusId ? neighbours.get(focusId) || new Set() : null;
+      nodeGroups.classed('is-focus', d => d.id === focusId)
+        .classed('is-dim', d => !!near && d.id !== focusId && !near.has(d.id));
+      linkSel.classed('is-hl', d => !!focusId && (String(d.source.id) === focusId || String(d.target.id) === focusId))
+        .classed('is-dim', d => !!focusId && String(d.source.id) !== focusId && String(d.target.id) !== focusId);
+      const order = focusId ? [focusId].concat(currentId ? [String(currentId)] : [], [...near], base)
+                            : (currentId ? [String(currentId)] : []).concat(base);
+      placeLabels(nodeGroups, order, width);
+    }
+    function setFocus(id, withLink) {
+      focusId = id;
+      showLabels();
+      const node = id && nodeMap.get(id);
+      if (node && withLink) {
+        focusLink.href = node.path;
+        focusLink.textContent = node.label + ' →';
+        focusBar.hidden = false;
+      } else {
+        focusBar.hidden = true;
+      }
+    }
+    // Tapped (or hovered) page: its name as a link at the foot of the map.
+    const focusBar = document.createElement('p');
+    focusBar.className = 'graph-focus';
+    focusBar.hidden = true;
+    const focusLink = document.createElement('a');
+    focusBar.appendChild(focusLink);
+    container.appendChild(focusBar);
+
+    // Mouse: hover shows a page's neighbours, a click opens it. Touch: the first tap shows
+    // them (and the page's name as a link below), a second tap on the same dot opens it.
+    let pointerType = 'mouse';
+    nodeGroups
+      .on('pointerdown', (event) => { pointerType = event.pointerType || 'mouse'; })
+      .on('pointerenter', (event, d) => { if (event.pointerType === 'mouse') { pointerType = 'mouse'; setFocus(d.id); } })
+      .on('pointerleave', (event) => { if (event.pointerType === 'mouse') setFocus(null); })
+      .on('click', (event, d) => {
+        event.stopPropagation();
+        if (pointerType !== 'mouse' && focusId !== d.id) { setFocus(d.id, true); return; }
+        window.location.href = d.path;
+      });
+    svg.on('click', () => { if (focusId) setFocus(null); });
+
+    showLabels();
     currentGraphState = { nodes: filteredNodes, links: filteredLinks, svg, simulation };
   }
 });

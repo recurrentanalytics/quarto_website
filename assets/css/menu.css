@@ -123,9 +123,9 @@ html.rac-menu-locked, html.rac-menu-locked body { overflow: hidden; }
 .rac-menu-n { flex: 0 0 2.2rem; font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; font-weight: 400; letter-spacing: 0; color: var(--m-dim); }
 .rac-menu-t { flex: 1 1 auto; min-width: 0; }
 .rac-menu-t mark { background: none; color: var(--m-amber); padding: 0; }
-.rac-menu-list a[aria-current="page"] .rac-menu-n { color: var(--m-amber); }
-.rac-menu-list a[aria-current="page"] .rac-menu-t::after { content: "_"; color: var(--m-amber); }
-.rac-menu-list a[aria-current="page"]::after {
+.rac-menu-list a[aria-current] .rac-menu-n { color: var(--m-amber); }
+.rac-menu-list a[aria-current] .rac-menu-t::after { content: "_"; color: var(--m-amber); }
+.rac-menu-list a[aria-current]::after {
   content: ""; flex: 0 0 auto; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%;
   background: var(--m-amber); box-shadow: 0 0 12px 3px rgb(245 176 46 / 0.45);
 }
@@ -155,6 +155,15 @@ html.rac-menu-locked, html.rac-menu-locked body { overflow: hidden; }
   height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--m-muted); font: inherit; cursor: pointer;
 }
 .rac-menu-theme button[aria-pressed="true"] { background: #1c2531; color: var(--m-ink); }
+/* Light | Dark plus "Use device setting" (2026-12-01): one unit; the text button wraps under it
+   when the line is full. Pressed = no stored choice, the device decides. */
+.rac-menu-scheme { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.rac-menu-device {
+  min-height: 44px; padding: 0 2px; border: 0; background: none; font: inherit; cursor: pointer;
+  color: var(--m-muted); text-decoration: underline; text-underline-offset: 3px;
+}
+.rac-menu-device:hover { color: var(--m-ink); }
+.rac-menu-device[aria-pressed="true"] { color: var(--m-ink); text-decoration: none; }
 .rac-menu-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Entries come in one after the other (transform and opacity only). */

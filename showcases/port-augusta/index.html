@@ -263,7 +263,7 @@ body.capture .mark, body.capture .icon, body.capture .playbtn, body.capture .pan
   <p>Only the five plants with their own AEMO data are drawn; other, smaller solar plants nearby are left out.
     Made with own WebGL code, no library. The terrain and map extract in <code>data/scene.json</code>, <code>data/terrain.bin</code>, <code>data/relief.jpg</code> (slopes from the same heights, sea from the OpenStreetMap coastline) and <code>data/water.png</code> (the water outline from the satellite pass, filtered with the heights and the OpenStreetMap sea area) is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> (map) and CC BY 4.0 (heights, satellite data);
     <code>data/ground.jpg</code>, <code>data/mid.jpg</code> and <code>data/outer.jpg</code> (the satellite picture), <code>data/midwater.png</code> and <code>data/outerwater.png</code> (water outlines from it, filtered with the heights), <code>data/outer.bin</code> (heights of the wider land) and <code>data/detail/</code> (the fine ground detail) under CC BY 4.0 with the credits above;
-    <code>data/buildings.bin</code> (building outlines: OpenStreetMap's, and Microsoft's where OpenStreetMap has none, marked per building) is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>; the Microsoft outlines come from data under the <a href="https://cdla.dev/permissive-2-0/">CDLA Permissive 2.0</a>.</p>
+    <code>data/buildings.bin</code> (building outlines: OpenStreetMap's, and Microsoft's where OpenStreetMap has none, marked per building) is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>; the Microsoft outlines come from data under the <a href="https://cdla.dev/permissive-2-0/">CDLA Permissive 2.0</a>. The smaller copies in <code>data/phone/</code>, which phones load, carry the same terms as the files they are made from.</p>
   <nav class="pagenav" aria-label="Showcases"><a href="../mekong-coast.html" rel="prev">← Previous</a> · <a href="../">All showcases</a></nav>
 </section>
 
@@ -2169,6 +2169,7 @@ function start({ day, scene, heights, source }) {
     loadImage(url).then((img) => {
       // WebGL2 only promises 2048 px textures: shrink the picture on a device that needs it
       // and on a phone that reports little memory (Chrome on Android, over https) keep the big pictures at 2048 px
+      // (phones load the 2048 px pictures of data/phone/ anyway, see pic() below)
       const max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), phone && (navigator.deviceMemory || 8) <= 4 ? 2048 : 1e9);
       let src = img;
       if (img.naturalWidth > max) {
@@ -2184,13 +2185,18 @@ function start({ day, scene, heights, source }) {
     }).catch(() => { diag[name] = 'failed'; });
     return o;
   };
-  const ground = lazyTexture('data/ground.jpg', 'ground');
+  // Phones (narrow screen or coarse pointer) get the 2048 px WebP versions in data/phone/
+  // (phone_textures.py): about a quarter of the picture transfer. Chosen by the screen, because
+  // Safari reports no deviceMemory. Desktop keeps the full pictures. The relief stays the 2048 px
+  // JPEG everywhere: it holds normals and needs its full colour detail.
+  const pic = (name, ext) => (phone ? 'data/phone/' + name + (ext === '.png' ? '.png' : '.webp') : 'data/' + name + ext);
+  const ground = lazyTexture(pic('ground', '.jpg'), 'ground');
   const relief = lazyTexture('data/relief.jpg', 'relief');
-  const water = lazyTexture('data/water.png', 'water', true);
+  const water = lazyTexture(pic('water', '.png'), 'water', true);
   // the wider land, out to the horizon: picture, water outline and coarse heights
-  const outerPic = lazyTexture('data/outer.jpg', 'outer');
+  const outerPic = lazyTexture(pic('outer', '.jpg'), 'outer');
   const outerWater = lazyTexture('data/outerwater.png', 'outerwater', true);
-  const midPic = lazyTexture('data/mid.jpg', 'mid');
+  const midPic = lazyTexture(pic('mid', '.jpg'), 'mid');
   const midWater = lazyTexture('data/midwater.png', 'midwater', true);
   // the town's houses: outlines from OpenStreetMap and Microsoft's footprints, raised and roofed here
   // (built a few hundred at a time between frames, so the page does not stall)
@@ -2221,10 +2227,10 @@ function start({ day, scene, heights, source }) {
 
   // Fine ground detail (Geoscience Australia's 2.5 m black-and-white mosaic of about
   // 2006-2010): tiles are fetched when the view comes close to them, at most four at a
-  // time, and let go again when the view is far.
+  // time, and let go again when the view is far. Phones get the 2048 px tiles of data/phone/detail/.
   const detail = { info: null, slots: [null, null, null, null], blank: makeTexture(gl, null), loading: new Set(), failed: new Set() };
   getJSON('data/detail/index.json').then((i) => {
-    if (gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) { diag.detail = 'tiles too large for this device'; return; }
+    if (gl.getParameter(gl.MAX_TEXTURE_SIZE) < (phone ? 2048 : 4096)) { diag.detail = 'tiles too large for this device'; return; }
     detail.info = i; dirty = true; schedule();
   }).catch(() => { diag.detail = 'none'; });
   // one box around each outline of the solar farms (younger than that picture): no old detail there
@@ -2253,7 +2259,7 @@ function start({ day, scene, heights, source }) {
     for (const name of want) {
       if (detail.loading.has(name) || detail.failed.has(name) || detail.slots.some((sl) => sl && sl.name === name)) continue;
       detail.loading.add(name);
-      loadImage('data/detail/d_' + name + '.webp').then((img) => {
+      loadImage((phone ? 'data/phone/detail/d_' : 'data/detail/d_') + name + '.webp').then((img) => {
         detail.loading.delete(name);
         let k = detail.slots.findIndex((sl) => !sl);
         if (k < 0) k = detail.slots.findIndex((sl) => !detail.want.includes(sl.name));

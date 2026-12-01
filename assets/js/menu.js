@@ -47,8 +47,17 @@
         if (p.length > 1 && p.slice(-1) === '/' && here.indexOf(p) === 0 && p.length > bestLen) { best = a; bestLen = p.length; }
       });
       current = best;
+      // Work pages live in their own folders (showcases, projects, models, playground) and
+      // belong to Work; LiveLines' making-of belongs to LiveLines (audit 2026-12-01, item 15).
+      if (!current) {
+        var owner = /^\/projects\/livelines/.test(here) ? '/projects/livelines.html'
+          : /^\/(showcases|projects|models|playground)\//.test(here) ? '/work/' : '';
+        current = owner ? navLinks.filter(function (a) { return pathOf(a.href) === owner; })[0] || null : null;
+      }
       if (current) current.classList.add('rac-current');   // the desktop underscore too
     }
+    // The page itself, or only its section ("true": a page inside it).
+    var exact = !!current && pathOf(current.href) === here;
     var entries = navLinks.map(function (a, i) {
       var label = (a.textContent || '').replace(/\s+/g, ' ').trim();
       return { label: label, href: a.href, slug: slugOf(a.href), current: a === current, n: i + 1 };
@@ -98,7 +107,7 @@
       li.style.setProperty('--i', i);
       var a = el('a');
       a.href = e.href;
-      if (e.current) a.setAttribute('aria-current', 'page');
+      if (e.current) a.setAttribute('aria-current', exact ? 'page' : 'true');
       a.appendChild(el('span', 'rac-menu-n', (e.n < 10 ? '0' : '') + e.n));
       e.t = el('span', 'rac-menu-t', e.label);
       a.appendChild(e.t);
@@ -161,7 +170,7 @@
       if (name) links.appendChild(copyLink(a, name));
     });
     tools.appendChild(links);
-    var themeGroup = null;
+    var themeGroup = null, deviceBtn = null;
     if (typeof window.quartoToggleColorScheme === 'function' && navbar.querySelector('.quarto-color-scheme-toggle')) {
       themeGroup = el('div', 'rac-menu-theme');
       themeGroup.setAttribute('role', 'group');
@@ -170,12 +179,23 @@
         var b = el('button', null, name);
         b.type = 'button';
         b.addEventListener('click', function () {
-          if (isDark() !== (name === 'Dark')) window.quartoToggleColorScheme();
+          if (window.racTheme && typeof window.racTheme.choose === 'function') window.racTheme.choose(name === 'Dark');
+          else if (isDark() !== (name === 'Dark')) window.quartoToggleColorScheme();
           syncTheme();
         });
         themeGroup.appendChild(b);
       });
-      tools.appendChild(themeGroup);
+      // Back to the device's own setting (theme-cookie.js; 2026-12-01). A plain text button beside
+      // the switch, pressed while no choice is stored.
+      var scheme = el('div', 'rac-menu-scheme');
+      scheme.appendChild(themeGroup);
+      if (window.racTheme && typeof window.racTheme.followDevice === 'function') {
+        deviceBtn = el('button', 'rac-menu-device', 'Use device setting');
+        deviceBtn.type = 'button';
+        deviceBtn.addEventListener('click', function () { window.racTheme.followDevice(); syncTheme(); });
+        scheme.appendChild(deviceBtn);
+      }
+      tools.appendChild(scheme);
     }
     foot.appendChild(tools);
 
@@ -192,8 +212,11 @@
     function syncTheme() {
       if (!themeGroup) return;
       var d = isDark();
-      themeGroup.children[0].setAttribute('aria-pressed', String(!d));
-      themeGroup.children[1].setAttribute('aria-pressed', String(d));
+      // While the device decides, only "Use device setting" shows as pressed.
+      var device = !!deviceBtn && window.racTheme.followsDevice();
+      themeGroup.children[0].setAttribute('aria-pressed', String(!device && !d));
+      themeGroup.children[1].setAttribute('aria-pressed', String(!device && d));
+      if (deviceBtn) deviceBtn.setAttribute('aria-pressed', String(device));
     }
 
     // ---------------------------------------------------------- light/dark in the header
