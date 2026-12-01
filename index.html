@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f33fec64a9f0f059ce301426bfaddf12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3dd249125b42c2d6f1ffa06a18c023dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f33fec64a9f0f059ce301426bfaddf12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-95d0e4a81980652dea403e912e544c22.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8932fbff8556df6efe7b1f73c3076fe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-95d0e4a81980652dea403e912e544c22.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -488,7 +488,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="rac-paper">
-  <section class="rac-wrap rac-band" id="work" aria-labelledby="work-title">
+  <section class="rac-wrap rac-band rac-sec" id="work" aria-labelledby="work-title">
+    <p class="rac-eyebrow rac-sec-kicker">01 · Work</p>
     <h2 id="work-title" class="rac-h2">Selected work</h2>
     <p class="rac-sub" style="color:var(--rac-ink-2)">Each card says how far the work is checked: against what really happened, built on measured data, or a toy.</p>
     <ul class="rac-grid rac-work" role="list" aria-labelledby="work-title" tabindex="0">
@@ -546,37 +547,30 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="rac-night">
-  <section class="rac-wrap rac-band" aria-labelledby="depths-title">
-    <p class="rac-eyebrow">Flagship · LiveLines</p>
-    <h2 id="depths-title" class="rac-h2">What a storm does to a power grid. Hour by hour, line by line.</h2>
-    <p class="rac-sub rac-muted">Any recorded tropical cyclone, wherever OpenStreetMap maps the power lines: which lines are likely to fail, hour by hour. Where a grid model exists, so far for the Philippines, Puerto Rico and Mozambique, it goes on to where the power goes and who keeps supply. One calculation, seen at three depths; change a knob at one and the others follow.</p>
-    <div class="rac-actions"><a class="rac-btn" href="https://livelines.recurrentanalytics.com/">Open LiveLines</a><a class="rac-btn rac-btn-ghost" href="./projects/livelines.html">How it works</a></div>
-    <p class="rac-phone-hint">LiveLines is built for a bigger screen. On a phone, try landscape mode and open one panel at a time.</p>
-  </section>
-  <section class="rac-wrap rac-band rac-split" aria-labelledby="honest-title" style="padding-top:0">
-    <div>
-      <h2 id="honest-title" class="rac-h2">Every number has one home.</h2>
-      <p class="rac-sub rac-muted">No physical number is typed into the code. Each lives in one evidence file with its unit, its source and its status, and the app links every value to that entry. Values without a source are not hidden: they are marked as placeholders, and the results that read them say so.</p>
-      <p style="margin-top:20px"><a href="https://livelines.recurrentanalytics.com/#method/parameters" style="font-weight:600">See every value and its source →</a></p>
-    </div>
-    <div class="rac-ledger" aria-label="Examples of evidence values and their status">
-      <div class="rac-ledger-row"><span>holland.gust_factor</span><span class="rac-ok">sourced · harper10</span></div>
-      <div class="rac-ledger-row"><span>line fragility curve</span><span class="rac-ok">sourced · raj21</span></div>
-      <div class="rac-ledger-row"><span>provision.segment_length_km</span><span class="rac-ph">placeholder</span></div>
-      <div class="rac-ledger-row"><span>powerflow.overload_factor</span><span class="rac-ph">placeholder</span></div>
+  <section class="rac-wrap rac-band rac-sec" id="livelines" aria-labelledby="depths-title">
+    <p class="rac-eyebrow rac-sec-kicker">02 · LiveLines</p>
+    <div class="rac-card rac-ll">
+      <a class="rac-ll-fig" href="./projects/livelines.html" tabindex="-1" aria-hidden="true"><img src="./projects/previews/livelines.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+      <div class="rac-ll-text">
+        <h2 id="depths-title" class="rac-h2">What a storm does to a power grid. Hour by hour, line by line.</h2>
+        <p class="rac-sub rac-muted">Any recorded tropical cyclone, wherever OpenStreetMap maps the power lines: which lines are likely to fail, hour by hour.</p>
+        <div class="rac-actions"><a class="rac-btn" href="https://livelines.recurrentanalytics.com/">Open the app</a><a class="rac-btn rac-btn-ghost" href="./projects/livelines.html">How it works</a></div>
+        <p class="rac-card-kicker rac-card-status" data-status="dev">In development · checked against observations</p>
+      </div>
     </div>
   </section>
 </div>
 
 <div class="rac-paper">
   <section class="rac-wrap rac-band rac-split" id="about" aria-labelledby="about-title">
+    <p class="rac-eyebrow rac-sec-kicker">03 · Notebook</p>
     <div>
       <h2 id="about-title" class="rac-h2">A working notebook</h2>
       <p class="rac-sub" style="color:var(--rac-ink-2)">Nearly eight years of development cooperation, most of them in Asia, taught me that risk is people, institutions and money; parametric risk transfer taught me how hazard data becomes a decision. Now I build open models of climate risk, and this site is where I think in public.</p>
       <p style="margin-top:20px"><a href="./about.html" style="font-weight:600">About me →</a> &nbsp; <a href="./about.html#chain" style="font-weight:600">Experience →</a></p>
     </div>
     <div>
-<details class="manifesto-box" id="manifesto-box" open="">
+<details class="manifesto-box" id="manifesto-box">
   <summary class="manifesto-header">
     <span class="manifesto-title" id="manifesto-title">Manifesto</span>
     <button class="manifesto-switch" id="manifesto-switch" aria-label="Toggle between Manifesto and Anti-Manifesto" type="button" onclick="event.stopPropagation()">
@@ -616,7 +610,7 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </section>
 </div>
-<div class="rac-paper" style="border-top:1px solid var(--rac-line)"><div class="rac-wrap" style="padding-bottom:72px"><h2 class="rac-h2" id="latest"><a class="rac-sec-link" href="./notes/">under:current <span aria-hidden="true">→</span></a></h2><p class="rac-sub rac-muted">Books, films, music and art that run underneath the work.</p>
+<div class="rac-paper"><div class="rac-wrap rac-sec" style="padding-top:56px;padding-bottom:72px"><p class="rac-eyebrow rac-sec-kicker">04 · under:current</p><h2 class="rac-h2" id="latest"><a class="rac-sec-link" href="./notes/">under:current <span aria-hidden="true">→</span></a></h2><p class="rac-sub rac-muted">Books, films, music and art that run underneath the work.</p>
 <div id="listing-latest-notes" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-3">
 <div class="g-col-1" data-index="0" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1795566646066" data-listing-date-modified-sort="1795566646000" data-listing-reading-time-sort="3" data-listing-word-count-sort="435">
@@ -752,16 +746,27 @@ MANIAC, twice
 </div>
 </div></div>
 <div class="rac-night">
-  <section class="rac-wrap rac-band rac-split" aria-labelledby="map-title">
+  <section class="rac-wrap rac-band rac-split rac-sec" id="map" aria-labelledby="map-title">
+    <p class="rac-eyebrow rac-sec-kicker">05 · Map</p>
     <div>
       <h2 id="map-title" class="rac-h2">Everything here, connected</h2>
       <p class="rac-sub rac-muted">Every page of this site and the links between them. Tap or click the map to explore it. With a keyboard, press <kbd>g</kbd> on any page to open it again.</p>
+      <p class="rac-map-open"><button type="button" class="rac-btn" id="rac-map-open">Open the map</button></p>
       <p class="rac-foot-contact" style="margin-top:20px"><a href="./contact/">Contact →</a></p>
     </div>
     <div class="rac-graph-slot"></div>
   </section>
 </div>
 <script src="./assets/js/manifesto.js"></script>
+<script>
+// "Open the map" (phones): the same full-screen graph as the menu's "Map of this site" (site.js).
+(function () {
+  var b = document.getElementById('rac-map-open');
+  if (b) b.addEventListener('click', function () {
+    if (typeof window.openGraphNavigation === 'function') window.openGraphNavigation();
+  });
+})();
+</script>
 
 
 
