@@ -44,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2d5882d8803ab69180c795eec3ef6ab1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4f22c562897f3a79f17716ad1f85270a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2d5882d8803ab69180c795eec3ef6ab1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4577c392f750a0d599d7312d7767a935.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ba408e05039fae687d550349098498d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4577c392f750a0d599d7312d7767a935.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -398,6 +398,32 @@ ul.task-list li input[type="checkbox"] {
       </div>
     </section>
   </div>
+
+  <section class="rac-wrap rac-band rac-clip" aria-labelledby="clip-title" style="padding-top:8px">
+    <style>
+      .rac-clip-fig { margin: 18px 0 0; }
+      .rac-clip-video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid var(--rac-night-line); background: var(--rac-night-2); }
+      .rac-clip-fig figcaption { margin-top: 12px; max-width: 48rem; color: var(--rac-night-ink); font-size: 0.9rem; line-height: 1.5; }
+      .rac-clip-fig figcaption p { margin: 0 0 8px; }
+      .rac-clip-fig .rac-clip-credits { font-size: 0.74rem; line-height: 1.45; opacity: 0.8; }
+    </style>
+    <h2 id="clip-title" class="rac-h2">One run, three ways to look at it</h2>
+    <figure class="rac-clip-fig figure">
+      <video class="rac-clip-video" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata" width="1280" height="720" poster="media/livelines-tour.jpg" aria-describedby="clip-cap">
+        <source src="media/livelines-tour.mp4" type="video/mp4">
+      </video>
+      <figcaption id="clip-cap">
+        <p>A guided run through the app: Hurricane Maria crosses Puerto Rico, 19 to 20 September 2017 (UTC), first over the map (Steps), then as modules and cables (Rack), as a Python notebook (Code) and all three side by side. Recorded from a local copy, so the notebook shows edit controls; on the website the code is read-only. Cut and sped up, no sound; the captions are added for this clip. Grey lines stay up, amber lines fail in some samples, red lines in half or more. Land turns dark where the model says its nearest substation can serve less of its load. The dark patch in the south-east is short even without the storm. <strong>Model run, transmission grid only: not a map of actual outages.</strong></p>
+        <p class="rac-clip-credits">Recorded from the LiveLines app. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · © <a href="https://carto.com/about-carto/">CARTO</a>. Storm track: IBTrACS v04r01, NOAA NCEI, NHC best track (Knapp et al. 2010, <a href="https://doi.org/10.1175/2009BAMS2755.1">doi:10.1175/2009BAMS2755.1</a>; Gahtan et al. 2024, <a href="https://doi.org/10.25921/82ty-9e16">doi:10.25921/82ty-9e16</a>). Grid: PyPSA-Earth, Puerto Rico with the 2017 plants. Plants: Global Energy Monitor trackers, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; data obtained from <a href="https://GlobalEnergyObservatory.org/">https://GlobalEnergyObservatory.org/</a>, <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>; matched with powerplantmatching (Gotzens et al. 2019, <a href="https://doi.org/10.1016/j.esr.2018.11.004">doi:10.1016/j.esr.2018.11.004</a>); modified. Load: DemandCast version 1.0.0 (Antonini, Goli &amp; Steijn 2026, <a href="https://doi.org/10.5281/zenodo.18374351">doi:10.5281/zenodo.18374351</a>; Steijn, Goli &amp; Antonini 2025, <a href="https://arxiv.org/abs/2510.08000">arXiv:2510.08000</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; load per substation is modelled. The split over buses uses GADM 4.1 administrative units (<a href="https://gadm.org/">gadm.org</a>) as weights. GADM allows free academic and other non-commercial use; whether numbers weighted by its units count as redistribution is not settled, and GADM has not been asked. All sources in full: <a href="../showcases/maria-2017-puerto-rico.html#mx-sources">Maria, sources and licences</a>.</p>
+      </figcaption>
+    </figure>
+    <script>
+      (function () {
+        var v = document.querySelector('.rac-clip-video');
+        if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+      })();
+    </script>
+  </section>
 
   <section class="rac-wrap rac-band" aria-labelledby="chain-title" style="padding-top:40px">
     <h2 id="chain-title" class="rac-h2">The chain, in six steps</h2>

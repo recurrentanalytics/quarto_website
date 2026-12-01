@@ -1,14 +1,15 @@
 // The storm over the site (home page only). Now and then, at most once per visit and never
-// in the first seconds of a first visit, a cyclone forms in the wind field under the page
+// in the first seconds of a first visit, a cyclone forms in the wind field behind the hero
 // (planet.js draws it from window.racVortex): an amber core that spins up at the top of the
-// screen and drifts down the page. Cards it passes flicker briefly, turn grey for a few
+// screen and drifts down the page (the wind, and so the core, shows in the hero only). Cards it passes flicker briefly, turn grey for a few
 // seconds with a small note, then come back in the order it hit them. A fiction: nothing
 // is broken, and no real storm is meant.
 // Never touched: the header and menu, search, the footer, forms and the skip link. No link
 // is ever blocked: a key press opens it at once, a click (or a screen reader's tap) after
 // about a second. The whole effect is hidden from assistive technology.
 // A "Turn storms off/on" button in the hero credit line and the footer turns it off for good.
-// Runs only while the field is moving (html.rac-planet-moving); off under
+// Runs only while the field is moving (html.rac-planet-moving) and the hero fills at least the
+// top half of the screen; off under
 // prefers-reduced-motion and when the browser blocks storage.
 (function () {
   'use strict';
@@ -89,6 +90,9 @@
   // and only while the wind field is moving under the page.
   function calm() {
     if (document.hidden || !root.classList.contains('rac-planet-moving')) return false;
+    // The wind shows in the hero only: start there, or nobody sees the storm form.
+    var stage = document.querySelector('.rac-planet-stage');
+    if (stage && stage.getBoundingClientRect().bottom < window.innerHeight * 0.5) return false;
     if (Date.now() - lastKey < 6000) return false;
     var a = document.activeElement;
     if (a && a.matches && a.matches('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return false;

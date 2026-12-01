@@ -1,5 +1,7 @@
 /* Living planet (home page, assets/js/planet.js) and the storm over the site (assets/js/storm.js).
-   Everything below "the page floats on the weather" applies only while the field is shown
+   Since 2026-12-01 (audit idea 36) the wind fills the hero only (data-planet="hero"); the
+   rest of the page sits on a calm, plain background.
+   Everything below "the panels" applies only while the field is shown
    (html.rac-planet-on, set by planet.js): without JavaScript or data the page keeps its bands. */
 
 /* ------------------------------------------------------------ the field */
@@ -9,14 +11,24 @@ html.rac-planet-on .rac-planet[data-planet="page"] {
   display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1;
 }
 .rac-planet[data-planet="strip"] { position: absolute; inset: 0; z-index: 0; }
+/* Hero: the canvas fills the stage (the first screen) and fades out at its foot; the stage's
+   content sits above it. */
+.rac-planet[data-planet="hero"] { display: none; }
+html.rac-planet-on .rac-planet-stage { position: relative; isolation: isolate; }
+html.rac-planet-on .rac-planet[data-planet="hero"] {
+  display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+}
+html.rac-planet-on .rac-planet-stage > .rac-wrap { position: relative; z-index: 1; }
 .rac-planet-canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease-out; }
 html.rac-planet-shown .rac-planet-canvas { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .rac-planet-canvas { transition: none; } }
 
-/* ------------------------------------------------------------ the page floats on the weather
+/* ------------------------------------------------------------ the panels
    The bands turn transparent and every section becomes a panel with its own opaque
-   background (night or paper), so no text ever sits on moving particles; the wind shows in
-   the gaps, the side margins and around the hero's text and figure. */
+   background (night or paper) on the plain night ground, so no text ever sits on moving
+   particles; the wind shows around the hero's text and figure only. */
 html.rac-planet-on { background: var(--rac-night); }
 html.rac-planet-on body { background: transparent !important; }
 html.rac-planet-on body.rac-fullbleed :is(.rac-night, .rac-paper, .rac-fact-band) {
@@ -33,10 +45,18 @@ html.rac-planet-on body.rac-fullbleed #quarto-content :is(.rac-night, .rac-paper
 html.rac-planet-on body.rac-fullbleed #quarto-content .rac-paper > .rac-wrap { background: var(--rac-bg); border-color: var(--rac-line); }
 /* Hero: the text column and the figure are the panels; the field runs all round them. */
 html.rac-planet-on .rac-planet-stage > .rac-wrap { padding-top: 8px !important; }
-html.rac-planet-on .rac-planet-stage .rac-hero { padding: clamp(20px, 6vw, 64px) 0 56px; }
+html.rac-planet-on .rac-planet-stage .rac-hero { padding: clamp(16px, 3vw, 40px) 0 20px; }
+/* A little smaller than the hero's own size, so the short version (index.qmd) still shows on
+   a laptop's first screen. */
+@media (min-width: 768px) {
+  html.rac-planet-on .rac-planet-stage .rac-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.4rem); }
+  html.rac-planet-on .rac-planet-stage .rac-hero .rac-actions { margin-top: 24px; }
+  html.rac-planet-on .rac-planet-stage .rac-hero .rac-hero-text { flex: 1 1 580px; }
+  html.rac-planet-on .rac-planet-stage .rac-hero .rac-hero-figure { flex: 1 1 400px; }
+}
 html.rac-planet-on .rac-planet-stage .rac-hero-text {
   background: var(--rac-night); border: 1px solid var(--rac-night-line); border-radius: 22px;
-  padding: clamp(22px, 4vw, 40px);
+  padding: clamp(22px, 3.2vw, 36px);
 }
 /* Facts: four small cards. */
 html.rac-planet-on .rac-fact-band .rac-facts { padding-top: 0 !important; padding-bottom: 0 !important; margin-bottom: clamp(10px, 3vw, 32px) !important; }
@@ -54,11 +74,11 @@ html.rac-planet-on .keyboard-hint {
 }
 html.rac-planet-on .keyboard-hint.visible { opacity: 1; }
 
-/* The open window under the hero: nothing but the field, with one opaque caption at its foot
-   that says what it is, and the two buttons. */
+/* The source line at the foot of the hero: one opaque caption that says what the wind is,
+   and the two buttons. */
 .rac-planet-credit {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 8px;
-  min-height: clamp(280px, 58svh, 560px); margin: 0; padding: 0 0 clamp(14px, 4vw, 48px);
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 0; padding: 14px 0 clamp(20px, 4vw, 40px);
   font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; line-height: 1.5; color: var(--rac-night-ink);
 }
 .rac-planet-credit[hidden] { display: none; }
@@ -84,7 +104,7 @@ html.rac-planet-on .keyboard-hint.visible { opacity: 1; }
 }
 .rac-storm-switch:hover { background: var(--rac-night-2); }
 .rac-storm-switch:focus-visible { outline: 2px solid var(--rac-accent); outline-offset: 2px; }
-.rac-planet-credit .rac-storm-switch { font-size: 0.8rem; min-height: 36px; padding: 4px 14px; }
+.rac-planet-credit .rac-storm-switch { font-size: 0.8rem; min-height: 44px; padding: 4px 16px; }
 
 /* A block the vortex passes: two short dips (under 3 a second), then "out": colour drained
    and a dashed outline, no opacity, so the text keeps its contrast. */

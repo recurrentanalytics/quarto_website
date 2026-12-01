@@ -1,4 +1,4 @@
-// Living planet: the NOAA GFS 10 m wind as drifting particles under the home page.
+// Living planet: the NOAA GFS 10 m wind as drifting particles behind the home page's hero.
 // Own WebGL2 code, no library. Each particle is (lon, lat, age, speed) in a vertex buffer;
 // a vertex shader moves it along the wind and writes it to a second buffer (transform
 // feedback), the two swap every frame. Particles are drawn as points into an offscreen
@@ -6,6 +6,10 @@
 // textures and render targets: no float formats or extensions.
 //
 // Modes (data-planet on the host element):
+//   hero  - the home page (since 2026-12-01, audit idea 36): the canvas fills its stage
+//           (.rac-planet-stage, the first screen) only; the sections below are panels on a
+//           calm, plain background (html.rac-planet-on, see planet.css). Paused while the
+//           stage is off screen (IntersectionObserver).
 //   page  - a fixed canvas behind the whole page; the sections float on it as panels
 //           (html.rac-planet-on, see planet.css); the map pans slowly east as you scroll.
 //   strip - the canvas fills its host only (a prototype for a thin band on other pages).
@@ -20,7 +24,8 @@
   'use strict';
   var host = document.querySelector('.rac-planet[data-planet]');
   if (!host || !window.fetch || !window.Promise) return;
-  var MODE = host.getAttribute('data-planet') === 'strip' ? 'strip' : 'page';
+  var MODE = host.getAttribute('data-planet');
+  if (MODE !== 'strip' && MODE !== 'hero') MODE = 'page';
   var stage = host.closest('.rac-planet-stage') || host.parentElement;
   var root = document.documentElement;
 
@@ -445,13 +450,16 @@
       var x = ((lon - view[0]) % 360 + 360) % 360 / view[2] * W, y = (view[1] - lat) / view[3] * H;
       return [x, H - y];
     }
-    // Storm.js puts its storm in window.racVortex = { x, y, r (CSS px, viewport), k (0..1) }.
+    // Storm.js puts its storm in window.racVortex = { x, y, r (CSS px, viewport), k (0..1) };
+    // outside page mode the canvas starts where its host does, not at the viewport's corner.
     function readVortex() {
       var v = window.racVortex;
       if (!v || !(v.k > 0)) { vortex[3] = 0; core[3] = 0; return; }
-      var ll = toLonLat(v.x, v.y), degPerPx = view[2] / host.clientWidth;
+      var at = MODE === 'page' ? { left: 0, top: 0 } : host.getBoundingClientRect();
+      var x = v.x - at.left, y = v.y - at.top;
+      var ll = toLonLat(x, y), degPerPx = view[2] / host.clientWidth;
       vortex[0] = ll[0]; vortex[1] = ll[1]; vortex[2] = v.r * degPerPx; vortex[3] = 32 * v.k;
-      core[0] = v.x * dpr; core[1] = H - v.y * dpr; core[2] = v.r * dpr; core[3] = v.k;
+      core[0] = x * dpr; core[1] = H - y * dpr; core[2] = v.r * dpr; core[3] = v.k;
     }
     function placeRings() {
       rings.fill(0);
@@ -574,7 +582,7 @@
       paint();
     }
     // html.rac-planet-moving tells storm.js that a storm can be shown.
-    function setMoving(on) { root.classList.toggle('rac-planet-moving', !!on && MODE === 'page'); }
+    function setMoving(on) { root.classList.toggle('rac-planet-moving', !!on && MODE !== 'strip'); }
     function kick() {
       prev = 0;
       if (reduce.matches) { setMoving(false); return; }   // the still frame stays on the canvas
@@ -614,7 +622,8 @@
     if (reduce.matches || paused) still();
     diag.mode = reduce.matches ? 'webgl, still (reduced motion)' : paused ? 'webgl, paused by switch' : 'webgl, moving';
 
-    if (MODE === 'strip' && 'IntersectionObserver' in window) {
+    // Hero and strip: no frames while the field is off screen.
+    if (MODE !== 'page' && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { visible = en[en.length - 1].isIntersecting; kick(); }).observe(host);
     } else { visible = true; kick(); }
     document.addEventListener('visibilitychange', kick);
@@ -752,8 +761,8 @@
     if (!stamp) throw new Error('storms.json has no run time');
     return loadImage(meta.base + 'wind.png').then(function (img) {
       diag.data = 'run ' + meta.run + ' from ' + meta.base;
-      // Page mode: the sections turn into panels first, so the canvas gets its final size.
-      root.classList.add(MODE === 'page' ? 'rac-planet-on' : 'rac-strip-on');
+      // Page and hero mode: the sections turn into panels first, so the canvas gets its final size.
+      root.classList.add(MODE === 'strip' ? 'rac-strip-on' : 'rac-planet-on');
       var field = null;
       try {
         field = startGL(meta, img);
