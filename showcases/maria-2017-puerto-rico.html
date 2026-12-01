@@ -44,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5351ce4c13b2b468fdfaa15511e833cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-856680832e3f17f9aae64f80b22e1fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,7 +75,10 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
-<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google. -->
+<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google.
+     The two faces every page uses first (body text, headings) are fetched up front. -->
+<link rel="preload" href="../assets/fonts/ibmplexsans-400-latin1.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../assets/fonts/ibmplexsans-700-latin1.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/components.css">
@@ -86,10 +89,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../assets/js/theme-cookie.js"></script>
 <!-- Article preview cards: previews.css, previews.js (series thumbnails). -->
 <link rel="stylesheet" href="../assets/css/previews.css">
-<!-- d3 7.9.0, self-hosted, as an ES module (assets/js/vendor/): pages with interactive
-     cells may load require.js, which would swallow the plain UMD build; the wrapper
-     never asks require.js. Module scripts run before DOMContentLoaded, as site.js needs. -->
-<script type="module">import d3 from "/assets/js/vendor/d3-7.9.0.esm.js"; window.d3 = d3;</script>
+<!-- d3 7.9.0 (assets/js/vendor/, an ES module) is not loaded here: site.js imports it
+     only when a Connections graph comes into view or the site map opens. -->
 <script src="../assets/graph.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/extras.js"></script>
@@ -115,9 +116,11 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:image:alt" content="Puerto Rico's transmission grid after Hurricane Maria in the model: red lines down in at least half of the runs, amber in some.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recurrentanalytics.com/showcases/maria-2017-puerto-rico.html">
+<meta property="og:url" content="https://recurrentanalytics.com/showcases/maria-2017-puerto-rico.html">
 </head>
 
-<body class="nav-fixed rac-fullbleed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed rac-fullbleed fullcontent quarto-light"><a class="rac-skip" href="#quarto-document-content">Skip to content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -379,19 +382,21 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<main id="quarto-document-content" class="content" data-rac-crumbs="">
 <link rel="stylesheet" href="assets/maria.css">
 <div class="rac-night mx" id="mx" data-base="data/maria/">
   <div class="rac-wrap">
     <section class="rac-hero" aria-labelledby="mx-title" style="padding-bottom:28px">
       <div class="rac-hero-text" style="flex-basis:100%">
-        <p class="rac-eyebrow">Showcase 1 of 4 · Modelling</p>
+        <p class="rac-eyebrow"><a class="rac-kicker-link" href="/showcases/">Showcase 1 of 4</a> · Modelling</p>
         <h1 id="mx-title" style="font-size:clamp(2.2rem,6vw,3.8rem)">Hurricane Maria 2017 over Puerto Rico's power grid</h1>
-        <p class="rac-hero-lead" style="max-width:44rem">We sent Maria across a model of the island's transmission grid, hour by hour. Then we held the model up against the satellite and the outage reports. It gets the direction right and misses the depth. Here is the likely reason.</p>
+        <p class="rac-hero-lead" style="max-width:44rem">I sent Maria across a model of the island's transmission grid, hour by hour. Then I held the model up against the satellite and the outage reports. It gets the direction right and misses the depth. Here is the likely reason.</p>
         <div class="rac-actions">
           <a class="rac-btn" href="https://livelines.recurrentanalytics.com/?preset=chain_maria_pr">Open this run in LiveLines</a>
           <a class="rac-btn rac-btn-ghost" href="../projects/livelines.html">How LiveLines works</a>
           <a class="rac-btn rac-btn-ghost" href="maria-how-it-works/">How this page was made</a>
         </div>
+        <p class="rac-muted" style="margin:12px 0 0;font-size:0.88rem;line-height:1.5">LiveLines runs on a small machine of mine and can be offline.</p>
         <p class="mx-meta">LiveLines kernel <span data-k="kernel_sha">865bcc9</span> · preset chain_maria_pr · <span data-k="n_runs">8</span> runs, seed <span data-k="seed">42</span> · hours in UTC</p>
       </div>
     </section>
@@ -460,6 +465,7 @@ ul.task-list li input[type="checkbox"] {
           <p>The model breaks lines and reroutes power around the gaps; whatever still connects to a running plant stays lit. The real grid failed as a system: the whole island went dark.</p>
           <p>The likely cause, as LiveLines' scoreboard names it: <strong>no system-wide collapse in the model</strong>. A first collapse rule (a cut-off part of the grid goes dark when its sudden shortfall exceeds <span data-k="collapse_threshold">25%</span> of its load) brings the model to <span data-k="collapse_mean">57%</span>; with over-frequency trips, <span data-k="overfreq_mean">55%</span>. Closer, still far from <span data-k="sat_mean">19%</span>.</p>
           <p class="mx-small">The comparison points to the collapse; it does not prove it. Distribution damage (poles, lines, transformers), not modelled, adds to the gap.</p>
+          <p class="mx-small"><strong>Later:</strong> a second look found more. If the island's weather stations are right, the model's wind is too strong and the borrowed line curve makes the lines too strong, and the two errors hide each other. And 13 of the <span data-k="n_areas">50</span> areas carry no load in the model, so they count as fully served. <a href="maria-how-it-works/#what-came-later">What came later →</a></p>
         </div>
       </div>
 
@@ -503,7 +509,7 @@ ul.task-list li input[type="checkbox"] {
       <li><strong>Storm track</strong>: IBTrACS, NHC best track (USA columns only). Knapp, K. R., M. C. Kruk, D. H. Levinson, H. J. Diamond, C. J. Neumann (2010): The International Best Track Archive for Climate Stewardship (IBTrACS): Unifying Tropical Cyclone Data. <em>Bulletin of the American Meteorological Society</em> 91, 363–376, <a href="https://doi.org/10.1175/2009BAMS2755.1">doi:10.1175/2009BAMS2755.1</a>. Gahtan, J., K. R. Knapp, C. J. Schreck, H. J. Diamond, J. P. Kossin, M. C. Kruk (2024): IBTrACS Project, Version 4r01, subset MARIA 2017 (SID 2017260N12310). NOAA National Centers for Environmental Information, <a href="https://doi.org/10.25921/82ty-9e16">doi:10.25921/82ty-9e16</a>, local copy dated 30 April 2026 (access date not recorded).</li>
       <li><strong>Night lights</strong>: NASA Black Marble VNP46A2, Collection 2, <a href="https://doi.org/10.5067/VIIRS/VNP46A2.002">doi:10.5067/VIIRS/VNP46A2.002</a>, CC0. Credit: NASA. Images and area values processed by re:current_analytics (before: nights 31 July to 5 September 2017; after: 27 and 28 September 2017, the clear nights; median of each pixel's clear nights).</li>
       <li><strong>Outage reports</strong>: U.S. Department of Energy, Office of Electricity, <a href="https://www.energy.gov/oe/downloads/hurricanes-irma-and-harvey-situation-reports">Hurricanes Nate, Maria, Irma, and Harvey Situation Reports</a> (2017–2018), public domain. With thanks to the Department of Energy.</li>
-      <li><strong>Model</strong>: LiveLines kernel, commit <span data-k="kernel_sha">865bcc9</span>, preset chain_maria_pr, <span data-k="n_runs">8</span> runs with seed <span data-k="seed">42</span>. Comparison records pypsaearth_pr_maria_nightlights_track with its collapse and over-frequency variants (LiveLines 98678e2, same chain with the Maria grid and storm) and pypsaearth_pr_maria_doe_outages (LiveLines f3b0584); this run reproduces their numbers. Every number on this page comes from that run or those records.</li>
+      <li><strong>Model</strong>: LiveLines kernel, commit <span data-k="kernel_sha">865bcc9</span>, preset chain_maria_pr, <span data-k="n_runs">8</span> runs with seed <span data-k="seed">42</span>. Comparison records pypsaearth_pr_maria_nightlights_track with its collapse and over-frequency variants (LiveLines 98678e2, same chain with the Maria grid and storm) and pypsaearth_pr_maria_doe_outages (LiveLines f3b0584); this run reproduces their numbers. Every number on this page comes from that run or those records; the later finding under “Why it misses” comes from the record pypsaearth_pr_maria_gap_analysis, described in <a href="maria-how-it-works/#what-came-later">the making-of</a>.</li>
     </ul>
   </section>
   <section class="rac-wrap rac-band" aria-label="How it's built" style="padding-top:0">
@@ -516,6 +522,8 @@ ul.task-list li input[type="checkbox"] {
   <noscript><div class="rac-wrap"><p class="mx-note">The map and charts need JavaScript. Every number is in the text.</p></div></noscript>
 </div>
 <script src="assets/maria.js" defer=""></script>
+<nav class="rac-pagenav rac-wrap" aria-label="Showcases"><a href="/showcases/">All showcases</a> · <a href="/showcases/trigger-lab-mozambique.html" rel="next">Next →</a></nav>
+</main>
 
 
 

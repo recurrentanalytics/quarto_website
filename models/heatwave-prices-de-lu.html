@@ -79,9 +79,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5351ce4c13b2b468fdfaa15511e833cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-856680832e3f17f9aae64f80b22e1fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,7 +112,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <style>html{ scroll-behavior: smooth; }</style>
 <script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
-<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google. -->
+<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google.
+     The two faces every page uses first (body text, headings) are fetched up front. -->
+<link rel="preload" href="../assets/fonts/ibmplexsans-400-latin1.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../assets/fonts/ibmplexsans-700-latin1.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/components.css">
@@ -123,10 +126,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../assets/js/theme-cookie.js"></script>
 <!-- Article preview cards: previews.css, previews.js (series thumbnails). -->
 <link rel="stylesheet" href="../assets/css/previews.css">
-<!-- d3 7.9.0, self-hosted, as an ES module (assets/js/vendor/): pages with interactive
-     cells may load require.js, which would swallow the plain UMD build; the wrapper
-     never asks require.js. Module scripts run before DOMContentLoaded, as site.js needs. -->
-<script type="module">import d3 from "/assets/js/vendor/d3-7.9.0.esm.js"; window.d3 = d3;</script>
+<!-- d3 7.9.0 (assets/js/vendor/, an ES module) is not loaded here: site.js imports it
+     only when a Connections graph comes into view or the site map opens. -->
 <script src="../assets/graph.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/extras.js"></script>
@@ -152,9 +153,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recurrentanalytics.com/models/heatwave-prices-de-lu.html">
+<meta property="og:url" content="https://recurrentanalytics.com/models/heatwave-prices-de-lu.html">
 </head>
 
-<body class="nav-fixed rac-hide-desc quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed rac-hide-desc quarto-light"><a class="rac-skip" href="#quarto-document-content">Skip to content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -635,12 +638,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Daily maximum temperature at Berlin-Tempelhof, Frankfurt/Main, Hamburg-Fuhlsbüttel, Köln/Bonn, München-Stadt and Stuttgart-Echterdingen. Datenbasis: Deutscher Wetterdienst (<a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/">opendata.dwd.de</a>), Einzelwerte gemittelt, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
 <li>Preparation: <code>scripts/prepare_model_data.py</code> in the site’s repository.</li>
 </ul>
+<p>Another market, one real day of prices, solar and wind: <a href="../showcases/port-augusta/">Port Augusta energy diorama</a>, in South Australia.</p>
+<p class="rac-underneath">Underneath: <a href="../notes/undercurrent-statistical-rethinking.html">Haunted DAGs and spurious waffles</a></p>
 
 
 <!-- -->
 
 </section>
 
+<nav class="rac-pagenav" aria-label="Work"><a href="/work/">All work →</a></nav>
 </main> <!-- /main -->
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB0aHJlc2hvbGQgPSBJbnB1dHMucmFuZ2UoWzI2LCAzNF0sIHt2YWx1ZTogMzAsIHN0ZXA6IDAuNSwgbGFiZWw6IFwiVGhyZXNob2xkICjCsEMsIG1lYW4gb2YgdGhlIGRhaWx5IG1heGltYSBvZiBzaXggRFdEIHN0YXRpb25zKVwifSlcbnZpZXdvZiBtaW5EYXlzID0gSW5wdXRzLnJhbmdlKFsxLCA1XSwge3ZhbHVlOiAzLCBzdGVwOiAxLCBsYWJlbDogXCJBdCBsZWFzdCAoZGF5cyBpbiBhIHJvdylcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJmbGFnZ2VkID0ge1xuICBjb25zdCByb3dzID0gdHJhbnNwb3NlKGRheXMpLm1hcCgoZCkgPT4gKHsuLi5kLCBob3Q6IGQudG1heF9kZSA+PSB0aHJlc2hvbGR9KSk7XG4gIGZvciAobGV0IGkgPSAwOyBpIDwgcm93cy5sZW5ndGg7ICkgeyAgICAgICAgICAvLyBtYXJrIHJ1bnMgb2YgaG90IGRheXMgbG9uZyBlbm91Z2hcbiAgICBsZXQgaiA9IGk7XG4gICAgd2hpbGUgKGogPCByb3dzLmxlbmd0aCAmJiByb3dzW2pdLmhvdCA9PT0gcm93c1tpXS5ob3QpIGorKztcbiAgICBmb3IgKGxldCBrID0gaTsgayA8IGo7IGsrKykgcm93c1trXS5odyA9IHJvd3NbaV0uaG90ICYmIGogLSBpID49IG1pbkRheXM7XG4gICAgaSA9IGo7XG4gIH1cbiAgY29uc3Qgbm9ybSA9IGQzLnJvbGx1cChyb3dzLmZpbHRlcigoZCkgPT4gIWQuaHcpLCAodikgPT4gZDMubWVkaWFuKHYsIChkKSA9PiBkLnByaWNlX3BlYWspLFxuICAgIChkKSA9PiBgJHtkLnllYXJ9LSR7ZC5tb250aH1gKTtcbiAgcmV0dXJuIHJvd3MubWFwKChkKSA9PiAoey4uLmQsIHJlbDogZC5wcmljZV9wZWFrIC8gbm9ybS5nZXQoYCR7ZC55ZWFyfS0ke2QubW9udGh9YCl9KSk7XG59XG5zdW1tZXIgPSBmbGFnZ2VkLmZpbHRlcigoZCkgPT4gZC5tb250aCA+PSA2ICYmIGQubW9udGggPD0gOCAmJiBOdW1iZXIuaXNGaW5pdGUoZC5yZWwpKVxuaHdNZWRpYW4gPSBkMy5tZWRpYW4oc3VtbWVyLmZpbHRlcigoZCkgPT4gZC5odyksIChkKSA9PiBkLnJlbClcbm5vcm1hbE1lZGlhbiA9IGQzLm1lZGlhbihzdW1tZXIuZmlsdGVyKChkKSA9PiAhZC5odyksIChkKSA9PiBkLnJlbClcbm5IdyA9IGZsYWdnZWQuZmlsdGVyKChkKSA9PiBkLmh3ICYmIGQubW9udGggPj0gNiAmJiBkLm1vbnRoIDw9IDgpLmxlbmd0aFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWRgV2l0aCB5b3VyIGRlZmluaXRpb246ICoqJHtuSHd9KiogaGVhdHdhdmUgZGF5cyBpbiBKdW5lIHRvIEF1Z3VzdC4gT24gdGhlbSwgcGVhay1ob3VyIHByaWNlcyB3ZXJlIGEgbWVkaWFuICoqJHsoKGh3TWVkaWFuIC0gMSkgKiAxMDApLnRvRml4ZWQoMCl9ICUqKiBhYm92ZSB0aGUgbW9udGgncyBub3JtYWwgZGF5OyBvbiBvdGhlciBzdW1tZXIgZGF5cyAqKiR7KChub3JtYWxNZWRpYW4gLSAxKSAqIDEwMCkudG9GaXhlZCgwKX0gJSoqLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7d2lkdGgsXG4gIGhlaWdodDogMzYwLCBtYXJnaW5MZWZ0OiA0OCxcbiAgeDoge2xhYmVsOiBcIkRhaWx5IG1heGltdW0sIG1lYW4gb2Ygc2l4IGNpdGllcyAowrBDKVwiLCBncmlkOiB0cnVlfSxcbiAgeToge2xhYmVsOiBcIlBlYWsgcHJpY2UgcmVsYXRpdmUgdG8gdGhlIG1vbnRoJ3Mgbm9ybWFsIGRheVwiLCBncmlkOiB0cnVlLCBkb21haW46IFstMC41LCAyLjVdLCBjbGFtcDogdHJ1ZSxcbiAgICAgIHRpY2tzOiBbLTAuNSwgMCwgMC41LCAxLCAxLjUsIDIsIDIuNV0sIHRpY2tGb3JtYXQ6IChkKSA9PiBgJHtkfcOXYH0sXG4gIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IFtcIkhlYXR3YXZlIGRheVwiLCBcIk90aGVyIHN1bW1lciBkYXlcIl0sIHJhbmdlOiBbXCIjZTA1YTRmXCIsIFwiIzZlYjZmZlwiXX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5ydWxlWShbMV0sIHtzdHJva2U6IFwiY3VycmVudENvbG9yXCIsIHN0cm9rZU9wYWNpdHk6IDAuNH0pLFxuICAgIFBsb3QuZG90KHN1bW1lciwge3g6IFwidG1heF9kZVwiLCB5OiBcInJlbFwiLCBmaWxsOiAoZCkgPT4gZC5odyA/IFwiSGVhdHdhdmUgZGF5XCIgOiBcIk90aGVyIHN1bW1lciBkYXlcIixcbiAgICAgIHI6IDMsIGZpbGxPcGFjaXR5OiAwLjc1LCB0aXA6IHRydWUsXG4gICAgICB0aXRsZTogKGQpID0+IGAke2QuZGF0ZX1cXG4ke2QudG1heF9kZS50b0ZpeGVkKDEpfSDCsEMgwrcgJHtkLnByaWNlX3BlYWsudG9GaXhlZCgwKX0gRVVSL01XaCAoJHtkLnJlbC50b0ZpeGVkKDIpfcOXKWB9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiYnlTdW1tZXIgPSBkMy5ncm91cHMoc3VtbWVyLCAoZCkgPT4gZC55ZWFyKS5tYXAoKFt5ZWFyLCB2XSkgPT4gKHtcbiAgeWVhciwgZGF5czogdi5maWx0ZXIoKGQpID0+IGQuaHcpLmxlbmd0aCxcbiAgcHJlbWl1bTogdi5zb21lKChkKSA9PiBkLmh3KSA/IChkMy5tZWRpYW4odi5maWx0ZXIoKGQpID0+IGQuaHcpLCAoZCkgPT4gZC5yZWwpIC0gMSkgKiAxMDAgOiBudWxsXG59KSlcblBsb3QucGxvdCh7d2lkdGgsXG4gIGhlaWdodDogMjYwLCBtYXJnaW5MZWZ0OiA0OCwgbWFyZ2luQm90dG9tOiA0MCxcbiAgLy8gVGhlIG51bWJlciBvZiBoZWF0d2F2ZSBkYXlzIHNpdHMgdW5kZXIgZWFjaCB5ZWFyLCBiZWxvdyB0aGUgZnJhbWUsIHNvIHRoYXQgYmFyc1xuICAvLyBwb2ludGluZyBkb3duIChhIHN1bW1lciB3aG9zZSBoZWF0d2F2ZSBkYXlzIHdlcmUgY2hlYXBlciB0aGFuIG5vcm1hbCkgbmV2ZXIgY292ZXIgaXQuXG4gIHg6IHtsYWJlbDogbnVsbCwgdHlwZTogXCJiYW5kXCIsIGRvbWFpbjogYnlTdW1tZXIubWFwKChkKSA9PiBkLnllYXIpLFxuICAgICAgdGlja0Zvcm1hdDogKHkpID0+IGAke3l9XFxuJHtieVN1bW1lci5maW5kKChkKSA9PiBkLnllYXIgPT09IHkpLmRheXN9IGRgfSxcbiAgeToge2xhYmVsOiBcIk1lZGlhbiBwcmVtaXVtIG9uIGhlYXR3YXZlIGRheXMgKCUpXCIsIGdyaWQ6IHRydWUsIG5pY2U6IHRydWV9LFxuICBtYXJrczogW1xuICAgIFBsb3QuYmFyWShieVN1bW1lci5maWx0ZXIoKGQpID0+IGQucHJlbWl1bSAhPT0gbnVsbCksIHt4OiBcInllYXJcIiwgeTogXCJwcmVtaXVtXCIsIGZpbGw6IFwiI2U4YTMzYVwiLCB0aXA6IHRydWUsXG4gICAgICB0aXRsZTogKGQpID0+IGAke2QueWVhcn06ICR7ZC5kYXlzfSBoZWF0d2F2ZSBkYXlzLCBtZWRpYW4gJHtkLnByZW1pdW0udG9GaXhlZCgwKX0gJWB9KSxcbiAgICBQbG90LnJ1bGVZKFswXSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBwaWNrID0gSW5wdXRzLnNlbGVjdChkMy5zb3J0KG5ldyBTZXQoZmxhZ2dlZC5tYXAoKGQpID0+IGQueWVhcikpKS5maWx0ZXIoKHkpID0+IHkgPj0gMjAxOSksIHt2YWx1ZTogMjAxOSwgbGFiZWw6IFwiU3VtbWVyXCIsIGZvcm1hdDogKHkpID0+IFN0cmluZyh5KX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHYgPSBmbGFnZ2VkLmZpbHRlcigoZCkgPT4gZC55ZWFyID09PSBwaWNrICYmIGQubW9udGggPj0gNiAmJiBkLm1vbnRoIDw9IDgpXG4gICAgLm1hcCgoZCkgPT4gKHsuLi5kLCBkYXk6IG5ldyBEYXRlKGQuZGF0ZSl9KSk7XG4gIGNvbnN0IHRlbXAgPSBQbG90LnBsb3Qoe3dpZHRoLGhlaWdodDogMTcwLCBtYXJnaW5MZWZ0OiA0OCwgeDoge3R5cGU6IFwidXRjXCIsIGxhYmVsOiBudWxsfSxcbiAgICB5OiB7bGFiZWw6IFwiTWF4ICjCsEMpXCIsIGdyaWQ6IHRydWV9LCBtYXJrczogW1xuICAgICAgUGxvdC5ydWxlWShbdGhyZXNob2xkXSwge3N0cm9rZTogXCIjZTA1YTRmXCIsIHN0cm9rZURhc2hhcnJheTogXCI0IDNcIn0pLFxuICAgICAgUGxvdC5saW5lWSh2LCB7eDogXCJkYXlcIiwgeTogXCJ0bWF4X2RlXCIsIHN0cm9rZTogXCJjdXJyZW50Q29sb3JcIn0pLFxuICAgICAgUGxvdC5kb3Qodi5maWx0ZXIoKGQpID0+IGQuaHcpLCB7eDogXCJkYXlcIiwgeTogXCJ0bWF4X2RlXCIsIGZpbGw6IFwiI2UwNWE0ZlwiLCByOiAzfSldfSk7XG4gIGNvbnN0IHByaWNlID0gUGxvdC5wbG90KHt3aWR0aCxoZWlnaHQ6IDE3MCwgbWFyZ2luTGVmdDogNDgsIHg6IHt0eXBlOiBcInV0Y1wiLCBsYWJlbDogbnVsbH0sXG4gICAgeToge2xhYmVsOiBcIlBlYWsgcHJpY2UgKEVVUi9NV2gpXCIsIGdyaWQ6IHRydWV9LCBtYXJrczogW1xuICAgICAgUGxvdC5yZWN0WSh2LCB7eDE6IFwiZGF5XCIsIHgyOiAoZCkgPT4gbmV3IERhdGUoK2QuZGF5ICsgODY0ZTUpLCB5OiBcInByaWNlX3BlYWtcIixcbiAgICAgICAgZmlsbDogKGQpID0+IGQuaHcgPyBcIiNlMDVhNGZcIiA6IFwiIzZlYjZmZlwiLCBmaWxsT3BhY2l0eTogMC44LCB0aXA6IHRydWUsXG4gICAgICAgIHRpdGxlOiAoZCkgPT4gYCR7ZC5kYXRlfTogJHtkLnByaWNlX3BlYWsudG9GaXhlZCgwKX0gRVVSL01XaCwgJHtkLnRtYXhfZGUudG9GaXhlZCgxKX0gwrBDYH0pXX0pO1xuICByZXR1cm4gaHRtbGA8ZGl2PiR7dGVtcH0ke3ByaWNlfTwvZGl2PmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3RocmVzaG9sZCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtaW5EYXlzJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3BpY2snKSJ9XX0=
@@ -1109,7 +1115,7 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Heatwaves and day-ahead prices: Germany, summers 2019 to 2025"</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> 2025-12-12</span></span>
@@ -1345,6 +1351,12 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a>  (<span class="co">[</span><span class="ot">opendata.dwd.de</span><span class="co">](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/)</span>),</span>
 <span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a>  Einzelwerte gemittelt, <span class="co">[</span><span class="ot">CC BY 4.0</span><span class="co">](https://creativecommons.org/licenses/by/4.0/)</span>.</span>
 <span id="cb8-251"><a href="#cb8-251" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Preparation: <span class="in">`scripts/prepare_model_data.py`</span> in the site's repository.</span>
+<span id="cb8-252"><a href="#cb8-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-253"><a href="#cb8-253" aria-hidden="true" tabindex="-1"></a>Another market, one real day of prices, solar and wind: <span class="co">[</span><span class="ot">Port Augusta energy diorama</span><span class="co">](/showcases/port-augusta/)</span>, in South Australia.</span>
+<span id="cb8-254"><a href="#cb8-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-255"><a href="#cb8-255" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb8-256"><a href="#cb8-256" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;p class="rac-underneath"&gt;Underneath: &lt;a href="/notes/undercurrent-statistical-rethinking.html"&gt;Haunted DAGs and spurious waffles&lt;/a&gt;&lt;/p&gt;</span></span>
+<span id="cb8-257"><a href="#cb8-257" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

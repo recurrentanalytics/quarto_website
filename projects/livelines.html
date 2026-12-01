@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-11-18">
-<meta name="description" content="An open instrument: any recorded tropical cyclone across any transmission grid, hour by hour, with every number traced to its source.">
+<meta name="description" content="An open instrument in development: any recorded tropical cyclone over the power lines OpenStreetMap maps, hour by hour. Every value shows its source or says it is a placeholder.">
 
 <title>LiveLines: what a storm does to a power grid – re:current_analytics</title>
 <style>
@@ -44,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5351ce4c13b2b468fdfaa15511e833cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-856680832e3f17f9aae64f80b22e1fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,7 +75,10 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
-<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google. -->
+<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google.
+     The two faces every page uses first (body text, headings) are fetched up front. -->
+<link rel="preload" href="../assets/fonts/ibmplexsans-400-latin1.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../assets/fonts/ibmplexsans-700-latin1.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/components.css">
@@ -86,10 +89,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../assets/js/theme-cookie.js"></script>
 <!-- Article preview cards: previews.css, previews.js (series thumbnails). -->
 <link rel="stylesheet" href="../assets/css/previews.css">
-<!-- d3 7.9.0, self-hosted, as an ES module (assets/js/vendor/): pages with interactive
-     cells may load require.js, which would swallow the plain UMD build; the wrapper
-     never asks require.js. Module scripts run before DOMContentLoaded, as site.js needs. -->
-<script type="module">import d3 from "/assets/js/vendor/d3-7.9.0.esm.js"; window.d3 = d3;</script>
+<!-- d3 7.9.0 (assets/js/vendor/, an ES module) is not loaded here: site.js imports it
+     only when a Connections graph comes into view or the site map opens. -->
 <script src="../assets/graph.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/extras.js"></script>
@@ -102,20 +103,22 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="LiveLines: what a storm does to a power grid">
-<meta property="og:description" content="An open instrument: any recorded tropical cyclone across any transmission grid, hour by hour, with every number traced to its source.">
+<meta property="og:description" content="An open instrument in development: any recorded tropical cyclone over the power lines OpenStreetMap maps, hour by hour. Every value shows its source or says it is a placeholder.">
 <meta property="og:image" content="https://recurrentanalytics.com/projects/previews/livelines.png">
 <meta property="og:site_name" content="re:current_analytics">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="LiveLines: what a storm does to a power grid">
-<meta name="twitter:description" content="An open instrument: any recorded tropical cyclone across any transmission grid, hour by hour, with every number traced to its source.">
+<meta name="twitter:description" content="An open instrument in development: any recorded tropical cyclone over the power lines OpenStreetMap maps, hour by hour. Every value shows its source or says it is a placeholder.">
 <meta name="twitter:image" content="https://recurrentanalytics.com/projects/previews/livelines.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recurrentanalytics.com/projects/livelines.html">
+<meta property="og:url" content="https://recurrentanalytics.com/projects/livelines.html">
 </head>
 
-<body class="nav-fixed rac-fullbleed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed rac-fullbleed fullcontent quarto-light"><a class="rac-skip" href="#quarto-document-content">Skip to content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -353,7 +356,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    An open instrument: any recorded tropical cyclone across any transmission grid, hour by hour, with every number traced to its source.
+    An open instrument in development: any recorded tropical cyclone over the power lines OpenStreetMap maps, hour by hour. Every value shows its source or says it is a placeholder.
   </div>
 </div>
 
@@ -376,18 +379,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<main id="quarto-document-content" class="content" data-rac-crumbs="">
 <div class="rac-night">
   <div class="rac-wrap">
     <section class="rac-hero" aria-labelledby="ll-title" style="padding-bottom:40px">
       <div class="rac-hero-text" style="flex-basis:100%">
         <p class="rac-eyebrow">Project · in development</p>
         <h1 id="ll-title" style="font-size:clamp(3rem,7vw,4.6rem)">LiveLines</h1>
-        <p class="rac-hero-lead" style="max-width:48rem;font-size:1.35rem">An open instrument for one question: when this storm passes, which transmission lines fail, hour by hour, and how much of each substation's load can the remaining grid still serve?</p>
-        <p class="rac-hero-status"><strong>Work in progress:</strong> no part is validated yet. Checked against Hurricane Maria and eight typhoons in the Philippines, it still underestimates how deep the outages went.</p>
+        <p class="rac-hero-lead" style="max-width:48rem;font-size:1.35rem">An open instrument for one question: when this storm passes, which transmission lines are likely to fail, hour by hour, and, where a full grid model exists, how much of each substation's load can the remaining grid still serve?</p>
+        <p class="rac-hero-status"><strong>Work in progress:</strong> no part is validated yet. Compared with <a href="../showcases/maria-2017-puerto-rico.html">Hurricane Maria</a> and eight typhoons in the Philippines, it still underestimates how deep the outages went.</p>
         <div class="rac-actions">
           <a class="rac-btn" href="https://livelines.recurrentanalytics.com/">Open the app</a>
           <a class="rac-btn rac-btn-ghost" href="https://livelines.recurrentanalytics.com/#method">Read the method</a>
         </div>
+        <p class="rac-muted" style="margin:12px 0 0;font-size:0.88rem;line-height:1.5">Runs on a small machine of mine and can be offline.</p>
         <p class="rac-howto-top"><a href="livelines-how-it-works/">How it's built →</a></p>
         <p class="rac-phone-hint">LiveLines is built for a bigger screen. On a phone, try landscape mode and open one panel at a time.</p>
       </div>
@@ -405,6 +410,7 @@ ul.task-list li input[type="checkbox"] {
       <li><p class="rac-step-name rac-mod-powerflow">5 · Power flow</p><p>A DC power flow that cascades with no operator, against PyPSA's optimum with a perfect one.</p></li>
       <li><p class="rac-step-name rac-mod-outcome">6 · Outcome</p><p>The share of load served per substation and hour, with its spread across the samples.</p></li>
     </ol>
+    <p class="rac-sub rac-muted">Steps 5 and 6 need a full grid model with plants and load. Where only the lines are known, the chain stops after step 4: which lines break, not who loses supply.</p>
   </section>
 
   <section class="rac-wrap rac-band rac-split" aria-labelledby="search-title" style="padding-top:0">
@@ -425,7 +431,7 @@ ul.task-list li input[type="checkbox"] {
     <div class="rac-grid">
       <article class="rac-card"><p class="rac-card-kicker">1 · Steps</p><h3>Over the map</h3><p>The six steps as boxes on top of the map, with an hour slider. The quickest way in.</p></article>
       <article class="rac-card"><p class="rac-card-kicker">2 · Rack</p><h3>Like a modular synth</h3><p>Modules with cables and scopes. Every knob, every evidence value, and your own values for this run.</p></article>
-      <article class="rac-card"><p class="rac-card-kicker">3 · Code</p><h3>As a notebook</h3><p>The chain in Python. On this site you read and run it; download it to change the code on your own machine.</p></article>
+      <article class="rac-card"><p class="rac-card-kicker">3 · Code</p><h3>As a notebook</h3><p>The chain in Python. In the app you read and run it; download it to change the code on your own machine.</p></article>
       <article class="rac-card"><p class="rac-card-kicker">All</p><h3>Side by side</h3><p>Map, Rack and Code at once. Turn a knob in one and see the others answer.</p></article>
     </div>
   </section>
@@ -437,13 +443,12 @@ ul.task-list li input[type="checkbox"] {
       <h2 id="limits-title" class="rac-h2">What it cannot tell you</h2>
       <p class="rac-sub" style="color:var(--rac-ink-2)">LiveLines models transmission lines and substations. Storms do most of their damage to distribution lines, poles and service connections, none of which are in the model. A substation that keeps supply can sit in an area that is dark. Every result carries the label <em>transmission level</em> for this reason.</p>
       <p style="margin-top:22px"><a href="https://livelines.recurrentanalytics.com/#method/11-limits" style="font-weight:600">All the limits, in the method →</a></p>
-      <p style="margin-top:10px"><a href="livelines-how-it-works/" style="font-weight:600">How LiveLines is built →</a></p>
     </div>
     <dl class="rac-dl">
-      <div><dt>Comparison</dt><dd>Our DC power flow against PyPSA; our wind against CLIMADA's. Differences are recorded, never tuned away.</dd></div>
+      <div><dt>Comparison</dt><dd>My DC power flow against PyPSA; my wind against CLIMADA's. Differences are recorded, never tuned away.</dd></div>
       <div><dt>Validation</dt><dd>Only a check against observations can make a module validated. None is yet, and the app says so.</dd></div>
       <div><dt>Placeholders</dt><dd>Values without a source are shown as such, together with every result that reads them.</dd></div>
-      <div><dt>Where code runs</dt><dd>The numpy modules run in your browser. Code you write never runs on our server.</dd></div>
+      <div><dt>Where code runs</dt><dd>The numpy modules run in your browser. Code you write never runs on my server.</dd></div>
     </dl>
     <p style="margin-top:16px"><a href="https://livelines.recurrentanalytics.com/#method/parameters" style="font-weight:600">See every value and its source →</a></p>
   </section>
@@ -453,8 +458,7 @@ ul.task-list li input[type="checkbox"] {
   <section class="rac-wrap rac-band" aria-labelledby="open-title" style="text-align:center">
     <h2 id="open-title" class="rac-h2" style="font-size:clamp(2rem,4vw,2.8rem)">Pick a place. Pick a storm. Watch the lines.</h2>
     <p class="rac-sub rac-muted" style="margin-left:auto;margin-right:auto">The heavy parts run on a small server of mine; the rest in your browser.</p>
-    <div class="rac-actions" style="justify-content:center"><a class="rac-btn" href="https://livelines.recurrentanalytics.com/">Open LiveLines</a><a class="rac-btn rac-btn-ghost" href="https://livelines.recurrentanalytics.com/#method">The method, its values and sources</a></div>
-    <p class="rac-phone-hint">LiveLines is built for a bigger screen. On a phone, try landscape mode and open one panel at a time.</p>
+    <div class="rac-actions" style="justify-content:center"><a class="rac-btn" href="https://livelines.recurrentanalytics.com/">Open the app</a><a class="rac-btn rac-btn-ghost" href="https://livelines.recurrentanalytics.com/#method">The method, its values and sources</a></div>
     <p class="rac-muted" style="margin-top:40px;font-size:0.9rem">Data: IBTrACS (NOAA NCEI), © OpenStreetMap contributors, PyPSA-Earth. Engines: PyPSA, HiGHS, CLIMADA (cross-check only).</p>
     <div class="rac-howto-box" style="margin-left:auto;margin-right:auto;text-align:left">
       <p class="rac-howto-kicker">How it's built</p>
@@ -463,6 +467,7 @@ ul.task-list li input[type="checkbox"] {
     <p class="rac-underneath" style="margin-left:auto;margin-right:auto">Underneath: <a href="../notes/undercurrent-complexity-compendium.html">Eighty-nine papers and a sandpile</a> · <a href="../notes/undercurrent-herzog.html">Ice, fire, jungle, voice</a> · <a href="../notes/undercurrent-maniac.html">MANIAC, twice</a></p>
   </section>
 </div>
+</main>
 
 
 

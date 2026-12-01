@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Climate risk models for the systems people depend on: power grids, water, food and infrastructure. Open data, transparent models, reproducible code.">
+<meta name="description" content="Climate risk models for the systems people depend on: power grids, water and infrastructure. Open data, transparent models, reproducible code.">
 
-<title>Climate risk models for energy, water, food and infrastructure – re:current_analytics</title>
+<title>Climate risk models for energy, water and infrastructure – re:current_analytics</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5351ce4c13b2b468fdfaa15511e833cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-856680832e3f17f9aae64f80b22e1fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -106,7 +106,10 @@ ul.task-list li input[type="checkbox"] {
   })
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
-<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google. -->
+<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google.
+     The two faces every page uses first (body text, headings) are fetched up front. -->
+<link rel="preload" href="./assets/fonts/ibmplexsans-400-latin1.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="./assets/fonts/ibmplexsans-700-latin1.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="./assets/fonts/fonts.css">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="./assets/css/components.css">
@@ -117,10 +120,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="./assets/js/theme-cookie.js"></script>
 <!-- Article preview cards: previews.css, previews.js (series thumbnails). -->
 <link rel="stylesheet" href="./assets/css/previews.css">
-<!-- d3 7.9.0, self-hosted, as an ES module (assets/js/vendor/): pages with interactive
-     cells may load require.js, which would swallow the plain UMD build; the wrapper
-     never asks require.js. Module scripts run before DOMContentLoaded, as site.js needs. -->
-<script type="module">import d3 from "/assets/js/vendor/d3-7.9.0.esm.js"; window.d3 = d3;</script>
+<!-- d3 7.9.0 (assets/js/vendor/, an ES module) is not loaded here: site.js imports it
+     only when a Connections graph comes into view or the site map opens. -->
 <script src="./assets/graph.js"></script>
 <script src="./assets/js/site.js"></script>
 <script src="./assets/js/extras.js"></script>
@@ -132,21 +133,23 @@ ul.task-list li input[type="checkbox"] {
 <script defer="" src="./assets/js/makingof.js"></script>
 
 
-<meta property="og:title" content="Climate risk models for energy, water, food and infrastructure">
-<meta property="og:description" content="Climate risk models for the systems people depend on: power grids, water, food and infrastructure. Open data, transparent models, reproducible code.">
+<meta property="og:title" content="Climate risk models for energy, water and infrastructure">
+<meta property="og:description" content="Climate risk models for the systems people depend on: power grids, water and infrastructure. Open data, transparent models, reproducible code.">
 <meta property="og:image" content="https://recurrentanalytics.com/assets/brand/og-default.png">
 <meta property="og:site_name" content="re:current_analytics">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="Climate risk models for energy, water, food and infrastructure">
-<meta name="twitter:description" content="Climate risk models for the systems people depend on: power grids, water, food and infrastructure. Open data, transparent models, reproducible code.">
+<meta name="twitter:title" content="Climate risk models for energy, water and infrastructure">
+<meta name="twitter:description" content="Climate risk models for the systems people depend on: power grids, water and infrastructure. Open data, transparent models, reproducible code.">
 <meta name="twitter:image" content="https://recurrentanalytics.com/assets/brand/og-default.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recurrentanalytics.com/">
+<meta property="og:url" content="https://recurrentanalytics.com/">
 </head>
 
-<body class="nav-fixed rac-fullbleed rac-notes-shelf fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed rac-fullbleed rac-notes-shelf fullcontent quarto-light"><a class="rac-skip" href="#quarto-document-content">Skip to content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -379,7 +382,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Climate risk models for the systems people depend on: power grids, water, food and infrastructure. Open data, transparent models, reproducible code.
+    Climate risk models for the systems people depend on: power grids, water and infrastructure. Open data, transparent models, reproducible code.
   </div>
 </div>
 
@@ -396,6 +399,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<main id="quarto-document-content" class="content">
 <div class="rac-night">
   <link rel="stylesheet" href="./assets/css/planet.css">
   <div class="rac-planet-stage">
@@ -446,7 +450,7 @@ ul.task-list li input[type="checkbox"] {
     <circle cx="280" cy="170" r="86" stroke-width="1" opacity="0.2"></circle>
   </g>
 </svg>
-          <figcaption><span>LiveLines · a storm crossing a grid, hour <span class="rac-hero-hour">18</span></span><span><span style="color:#e8a33a">━</span> out in some samples · <span style="color:#e05a4f">┅</span> out in most</span></figcaption>
+          <figcaption><span>Illustration · LiveLines: a storm crossing a grid, hour <span class="rac-hero-hour">18</span></span><span><span style="color:#e8a33a">━</span> out in some samples · <span style="color:#e05a4f">┅</span> out in most</span></figcaption>
         </div>
       </figure>
     </section>
@@ -491,17 +495,17 @@ ul.task-list li input[type="checkbox"] {
   <section class="rac-wrap rac-band rac-sec" id="work" aria-labelledby="work-title">
     <p class="rac-eyebrow rac-sec-kicker">01 · Work</p>
     <h2 id="work-title" class="rac-h2">Selected work</h2>
-    <p class="rac-sub" style="color:var(--rac-ink-2)">Each card says how far the work is checked: against what really happened, built on measured data, or a toy.</p>
+    <p class="rac-sub" style="color:var(--rac-ink-2)">Each card says what the work rests on: compared against what really happened, built on measured data, or a toy.</p>
     <ul class="rac-grid rac-work" role="list" aria-labelledby="work-title" tabindex="0">
-      <li class="rac-tile rac-tile-l"><a class="rac-card" href="./projects/livelines.html"><img class="rac-card-img" src="./projects/previews/livelines.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="rac-card-kicker">Flagship · tool</p><h3>LiveLines</h3><p>What a storm does to a power grid, hour by hour, line by line. An open method: every value shows its source or says it is a placeholder.</p><p class="rac-card-kicker rac-card-status" data-status="dev">In development · checked against observations</p></a><p class="rac-howto"><a href="./projects/livelines-how-it-works/" aria-label="How it's built: LiveLines">How it's built →</a></p></li>
-      <li class="rac-tile rac-tile-m"><a class="rac-card" href="./showcases/maria-2017-puerto-rico.html"><img class="rac-card-img" src="./showcases/data/maria/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="rac-card-kicker">Showcase</p><h3>Hurricane Maria 2017 over Puerto Rico's power grid</h3><p>A storm crosses the grid hour by hour, lines fail. Then the model meets the satellite: what it gets right, what it misses, and why.</p><p class="rac-card-kicker rac-card-status" data-status="checked">Checked against observations</p></a><p class="rac-howto"><a href="./showcases/maria-how-it-works/" aria-label="How it's built: Hurricane Maria 2017">How it's built →</a></p></li>
-      <li class="rac-tile rac-tile-m"><a class="rac-card" href="./showcases/trigger-lab-mozambique.html"><img class="rac-card-img" src="./showcases/previews/trigger-lab-mozambique.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="rac-card-kicker">Showcase</p><h3>Trigger Lab</h3><p>Design a parametric cyclone trigger for Mozambique over the historical tracks, and see its basis risk.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a><p class="rac-howto"><a href="./showcases/trigger-lab-how-it-works/" aria-label="How it's built: Trigger Lab">How it's built →</a></p></li>
-      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./showcases/mekong-coast.html"><img class="rac-card-img" src="./showcases/previews/mekong-coast.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="rac-card-kicker">Showcase</p><h3>The vanishing coast of the Mekong Delta</h3><p>A coastline in retreat seen from space, what drives it, and the choice between dykes and mangroves.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a><p class="rac-howto"><a href="./showcases/mekong-how-it-works/" aria-label="How it's built: the Mekong coast">How it's built →</a></p></li>
-      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./showcases/port-augusta/"><img class="rac-card-img" src="./showcases/port-augusta/preview.jpg" alt="" width="800" height="420" loading="lazy" decoding="async"><p class="rac-card-kicker">Showcase</p><h3>Port Augusta energy diorama</h3><p>A small 3D Port Augusta in South Australia: two solar farms, two wind farms and a battery follow one real day of AEMO 5-minute data.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a><p class="rac-howto"><a href="./showcases/port-augusta-how-it-works/" aria-label="How it's built: Port Augusta">How it's built →</a></p></li>
-      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./models/how-rare/"><img class="rac-card-img" src="./models/how-rare/preview.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="rac-card-kicker">Model</p><h3>How rare was that?</h3><p>Pick a place and a day. See how often a day like it came around 1961 to 1990, and how often in the last 30 years.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a></li>
-      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./models/climate-extremes-explorer.html"><img class="rac-card-img" src="./models/previews/climate-extremes-explorer.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="rac-card-kicker">Model</p><h3>Climate Extremes Explorer</h3><p>78 years of measured heat and rain in Berlin: set your own heatwave and see what changed.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a></li>
-      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./models/heatwave-prices-de-lu.html"><img class="rac-card-img" src="./models/previews/heatwave-prices-de-lu.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="rac-card-kicker">Model</p><h3>Heatwaves and day-ahead prices</h3><p>Seven summers of measured heat against day-ahead electricity prices in Germany and Luxembourg.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a></li>
-      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./playground/"><img class="rac-card-img" src="./playground/previews/mangrove.jpg" alt="" width="800" height="420" loading="lazy" decoding="async"><p class="rac-card-kicker">Playground</p><h3>Small worlds made from code</h3><p>A mangrove coast, a fire in Hannover's city forest and a forecast game. Toys, not models: the rules are made up.</p><p class="rac-card-kicker rac-card-status" data-status="toy">Toy</p></a><p class="rac-howto"><span>How they're built:</span><a href="./playground/mangrove-how-it-works/" aria-label="How the mangrove coast is built">Mangrove</a><a href="./playground/eilenriede-how-it-works/" aria-label="How the Eilenriede fire is built">Fire</a><a href="./playground/forecast-how-it-works/" aria-label="How the Forecast game is built">Forecast</a></p></li>
+      <li class="rac-tile rac-tile-l"><a class="rac-card" href="./projects/livelines.html"><img class="rac-card-img" src="./projects/previews/livelines-640.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><p class="rac-card-kicker">Flagship · tool</p><h3>LiveLines</h3><p>What a storm does to a power grid, hour by hour, line by line. An open method: every value shows its source or says it is a placeholder.</p><p class="rac-card-kicker rac-card-status" data-status="dev">In development · compared with observations</p></a><p class="rac-howto"><a href="./projects/livelines-how-it-works/" aria-label="How it's built: LiveLines">How it's built →</a></p></li>
+      <li class="rac-tile rac-tile-m"><a class="rac-card" href="./showcases/maria-2017-puerto-rico.html"><img class="rac-card-img" src="./showcases/data/maria/og-640.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><p class="rac-card-kicker">Showcase</p><h3>Hurricane Maria 2017 over Puerto Rico's power grid</h3><p>A storm crosses the grid hour by hour, lines fail. Then the model meets the satellite: what it gets right, what it misses, and why.</p><p class="rac-card-kicker rac-card-status" data-status="checked">Compared with observations</p></a><p class="rac-howto"><a href="./showcases/maria-how-it-works/" aria-label="How it's built: Hurricane Maria 2017">How it's built →</a></p></li>
+      <li class="rac-tile rac-tile-m"><a class="rac-card" href="./showcases/trigger-lab-mozambique.html"><img class="rac-card-img" src="./showcases/previews/trigger-lab-mozambique-640.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><p class="rac-card-kicker">Showcase</p><h3>Trigger Lab</h3><p>Design a parametric cyclone trigger for Mozambique over the historical tracks, and see its basis risk.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a><p class="rac-howto"><a href="./showcases/trigger-lab-how-it-works/" aria-label="How it's built: Trigger Lab">How it's built →</a></p></li>
+      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./showcases/mekong-coast.html"><img class="rac-card-img" src="./showcases/previews/mekong-coast-640.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><p class="rac-card-kicker">Showcase</p><h3>The vanishing coast of the Mekong Delta</h3><p>A coastline in retreat seen from space, what drives it, and the choice between dykes and mangroves.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a><p class="rac-howto"><a href="./showcases/mekong-how-it-works/" aria-label="How it's built: the Mekong coast">How it's built →</a></p></li>
+      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./showcases/port-augusta/"><img class="rac-card-img" src="./showcases/port-augusta/preview-640.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><p class="rac-card-kicker">Showcase</p><h3>Port Augusta energy diorama</h3><p>A small 3D Port Augusta in South Australia: two solar farms, two wind farms and a battery follow one real day of AEMO 5-minute data.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a><p class="rac-howto"><a href="./showcases/port-augusta-how-it-works/" aria-label="How it's built: Port Augusta">How it's built →</a></p></li>
+      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./models/how-rare/"><img class="rac-card-img" src="./models/how-rare/preview-640.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><p class="rac-card-kicker">Model</p><h3>How rare was that?</h3><p>Pick a place and a day. See how often a day like it came around 1961 to 1990, and how often in the last 30 years.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a></li>
+      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./models/climate-extremes-explorer.html"><img class="rac-card-img" src="./models/previews/climate-extremes-explorer-640.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><p class="rac-card-kicker">Data explorer</p><h3>Climate Extremes Explorer</h3><p>78 years of measured heat and rain at Berlin-Tempelhof: set your own heatwave and see what changed.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a></li>
+      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./models/heatwave-prices-de-lu.html"><img class="rac-card-img" src="./models/previews/heatwave-prices-de-lu-640.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><p class="rac-card-kicker">Analysis</p><h3>Heatwaves and day-ahead prices</h3><p>Seven summers of measured heat in Germany against day-ahead prices in the Germany–Luxembourg bidding zone.</p><p class="rac-card-kicker rac-card-status" data-status="measured">Measured data</p></a></li>
+      <li class="rac-tile rac-tile-s"><a class="rac-card" href="./playground/"><img class="rac-card-img" src="./playground/previews/mangrove-640.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><p class="rac-card-kicker">Playground</p><h3>Small worlds made from code</h3><p>A mangrove coast, a fire in Hannover's city forest and a forecast game. Toys, not models: the rules are made up.</p><p class="rac-card-kicker rac-card-status" data-status="toy">Toy</p></a><p class="rac-howto"><span>How they're built:</span><a href="./playground/mangrove-how-it-works/" aria-label="How the mangrove coast is built">Mangrove</a><a href="./playground/eilenriede-how-it-works/" aria-label="How the Eilenriede fire is built">Fire</a><a href="./playground/forecast-how-it-works/" aria-label="How the Forecast game is built">Forecast</a></p></li>
     </ul>
     <p class="rac-work-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></p>
     <p class="rac-work-all"><a href="./work/">All work →</a></p>
@@ -586,7 +590,8 @@ ul.task-list li input[type="checkbox"] {
         <h2 id="depths-title" class="rac-h2">What a storm does to a power grid. Hour by hour, line by line.</h2>
         <p class="rac-sub rac-muted">Any recorded tropical cyclone, wherever OpenStreetMap maps the power lines: which lines are likely to fail, hour by hour.</p>
         <div class="rac-actions"><a class="rac-btn" href="https://livelines.recurrentanalytics.com/">Open the app</a><a class="rac-btn rac-btn-ghost" href="./projects/livelines.html">How it works</a></div>
-        <p class="rac-card-kicker rac-card-status" data-status="dev">In development · checked against observations</p>
+        <p class="rac-muted" style="margin:12px 0 0;font-size:0.88rem;line-height:1.5">Runs on a small machine of mine and can be offline.</p>
+        <p class="rac-card-kicker rac-card-status" data-status="dev">In development · compared with observations</p>
       </div>
     </div>
   </section>
@@ -644,11 +649,11 @@ ul.task-list li input[type="checkbox"] {
 <div class="rac-paper"><div class="rac-wrap rac-sec" style="padding-top:56px;padding-bottom:72px"><p class="rac-eyebrow rac-sec-kicker">04 · under:current</p><h2 class="rac-h2" id="latest"><a class="rac-sec-link" href="./notes/">under:current <span aria-hidden="true">→</span></a></h2><p class="rac-sub rac-muted">Books, films, music and art that run underneath the work.</p>
 <div id="listing-latest-notes" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1795566646066" data-listing-date-modified-sort="1795566646000" data-listing-reading-time-sort="3" data-listing-word-count-sort="435">
+<div class="g-col-1" data-index="0" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796126699850" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="3" data-listing-word-count-sort="435">
 <a href="./notes/undercurrent-gleick.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./notes/previews/undercurrent-gleick.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="./notes/previews/undercurrent-gleick-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -660,11 +665,11 @@ A seagull, a butterfly, a flood
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795567232548" data-listing-date-modified-sort="1795567232000" data-listing-reading-time-sort="1" data-listing-word-count-sort="177">
+<div class="g-col-1" data-index="1" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699850" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="1" data-listing-word-count-sort="177">
 <a href="./notes/undercurrent-burtynsky.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./notes/previews/undercurrent-burtynsky.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="./notes/previews/undercurrent-burtynsky-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -676,11 +681,11 @@ Water, absent
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795566654965" data-listing-date-modified-sort="1795566654000" data-listing-reading-time-sort="3" data-listing-word-count-sort="477">
+<div class="g-col-1" data-index="2" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="3" data-listing-word-count-sort="477">
 <a href="./notes/undercurrent-statistical-rethinking.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./notes/previews/undercurrent-statistical-rethinking.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="./notes/previews/undercurrent-statistical-rethinking-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -692,11 +697,11 @@ Haunted DAGs and spurious waffles
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1795567232547" data-listing-date-modified-sort="1795567232000" data-listing-reading-time-sort="3" data-listing-word-count-sort="531">
+<div class="g-col-1" data-index="3" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="3" data-listing-word-count-sort="531">
 <a href="./notes/undercurrent-herzog.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./notes/previews/undercurrent-herzog.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="./notes/previews/undercurrent-herzog-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -708,11 +713,11 @@ Ice, fire, jungle, voice
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795566646067" data-listing-date-modified-sort="1795566646000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1346">
+<div class="g-col-1" data-index="4" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699850" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1346">
 <a href="./notes/undercurrent-complexity-compendium.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./notes/previews/undercurrent-complexity-compendium.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="./notes/previews/undercurrent-complexity-compendium-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -724,11 +729,11 @@ Eighty-nine papers and a sandpile
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795567239480" data-listing-date-modified-sort="1795567239000" data-listing-reading-time-sort="3" data-listing-word-count-sort="515">
+<div class="g-col-1" data-index="5" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="3" data-listing-word-count-sort="515">
 <a href="./notes/undercurrent-nausicaa.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./notes/previews/undercurrent-nausicaa.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="./notes/previews/undercurrent-nausicaa-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -740,11 +745,11 @@ Nausicaä, on paper
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795567232547" data-listing-date-modified-sort="1795567232000" data-listing-reading-time-sort="4" data-listing-word-count-sort="717">
+<div class="g-col-1" data-index="6" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="4" data-listing-word-count-sort="717">
 <a href="./notes/undercurrent-penguin-science-fiction.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./notes/previews/undercurrent-penguin-science-fiction.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="./notes/previews/undercurrent-penguin-science-fiction-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -756,11 +761,11 @@ A shelf of strange books
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795567232547" data-listing-date-modified-sort="1795567232000" data-listing-reading-time-sort="4" data-listing-word-count-sort="692">
+<div class="g-col-1" data-index="7" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="4" data-listing-word-count-sort="692">
 <a href="./notes/undercurrent-maniac.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./notes/previews/undercurrent-maniac.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="./notes/previews/undercurrent-maniac-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -798,6 +803,7 @@ MANIAC, twice
   });
 })();
 </script>
+</main>
 
 
 

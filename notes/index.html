@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5351ce4c13b2b468fdfaa15511e833cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-856680832e3f17f9aae64f80b22e1fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -106,7 +106,10 @@ ul.task-list li input[type="checkbox"] {
   })
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
-<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google. -->
+<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google.
+     The two faces every page uses first (body text, headings) are fetched up front. -->
+<link rel="preload" href="../assets/fonts/ibmplexsans-400-latin1.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../assets/fonts/ibmplexsans-700-latin1.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/components.css">
@@ -117,10 +120,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../assets/js/theme-cookie.js"></script>
 <!-- Article preview cards: previews.css, previews.js (series thumbnails). -->
 <link rel="stylesheet" href="../assets/css/previews.css">
-<!-- d3 7.9.0, self-hosted, as an ES module (assets/js/vendor/): pages with interactive
-     cells may load require.js, which would swallow the plain UMD build; the wrapper
-     never asks require.js. Module scripts run before DOMContentLoaded, as site.js needs. -->
-<script type="module">import d3 from "/assets/js/vendor/d3-7.9.0.esm.js"; window.d3 = d3;</script>
+<!-- d3 7.9.0 (assets/js/vendor/, an ES module) is not loaded here: site.js imports it
+     only when a Connections graph comes into view or the site map opens. -->
 <script src="../assets/graph.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/extras.js"></script>
@@ -144,9 +145,11 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recurrentanalytics.com/notes/">
+<meta property="og:url" content="https://recurrentanalytics.com/notes/">
 </head>
 
-<body class="nav-fixed rac-notes-shelf quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed rac-notes-shelf quarto-light"><a class="rac-skip" href="#quarto-document-content">Skip to content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -538,11 +541,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1795566646066" data-listing-date-modified-sort="1795566646000" data-listing-reading-time-sort="3" data-listing-word-count-sort="435">
+<div class="g-col-1" data-index="0" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796126699850" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="3" data-listing-word-count-sort="435">
 <a href="../notes/undercurrent-gleick.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="../notes/previews/undercurrent-gleick.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-gleick-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -560,11 +563,11 @@ A seagull, a butterfly, a flood
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795567232548" data-listing-date-modified-sort="1795567232000" data-listing-reading-time-sort="1" data-listing-word-count-sort="177">
+<div class="g-col-1" data-index="1" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699850" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="1" data-listing-word-count-sort="177">
 <a href="../notes/undercurrent-burtynsky.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="../notes/previews/undercurrent-burtynsky.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-burtynsky-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -582,11 +585,11 @@ Water, absent
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795566654965" data-listing-date-modified-sort="1795566654000" data-listing-reading-time-sort="3" data-listing-word-count-sort="477">
+<div class="g-col-1" data-index="2" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="3" data-listing-word-count-sort="477">
 <a href="../notes/undercurrent-statistical-rethinking.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="../notes/previews/undercurrent-statistical-rethinking.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-statistical-rethinking-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -604,11 +607,11 @@ Haunted DAGs and spurious waffles
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1795567232547" data-listing-date-modified-sort="1795567232000" data-listing-reading-time-sort="3" data-listing-word-count-sort="531">
+<div class="g-col-1" data-index="3" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="3" data-listing-word-count-sort="531">
 <a href="../notes/undercurrent-herzog.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="../notes/previews/undercurrent-herzog.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-herzog-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -626,11 +629,11 @@ Ice, fire, jungle, voice
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795566646067" data-listing-date-modified-sort="1795566646000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1346">
+<div class="g-col-1" data-index="4" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699850" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1346">
 <a href="../notes/undercurrent-complexity-compendium.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="../notes/previews/undercurrent-complexity-compendium.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-complexity-compendium-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -648,11 +651,11 @@ Eighty-nine papers and a sandpile
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795567239480" data-listing-date-modified-sort="1795567239000" data-listing-reading-time-sort="3" data-listing-word-count-sort="515">
+<div class="g-col-1" data-index="5" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="3" data-listing-word-count-sort="515">
 <a href="../notes/undercurrent-nausicaa.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="../notes/previews/undercurrent-nausicaa.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-nausicaa-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -670,11 +673,11 @@ Nausicaä, on paper
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795567232547" data-listing-date-modified-sort="1795567232000" data-listing-reading-time-sort="4" data-listing-word-count-sort="717">
+<div class="g-col-1" data-index="6" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="4" data-listing-word-count-sort="717">
 <a href="../notes/undercurrent-penguin-science-fiction.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="../notes/previews/undercurrent-penguin-science-fiction.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-penguin-science-fiction-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -692,11 +695,11 @@ A shelf of strange books
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1795567232547" data-listing-date-modified-sort="1795567232000" data-listing-reading-time-sort="4" data-listing-word-count-sort="692">
+<div class="g-col-1" data-index="7" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796126699851" data-listing-date-modified-sort="1796126699000" data-listing-reading-time-sort="4" data-listing-word-count-sort="692">
 <a href="../notes/undercurrent-maniac.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="../notes/previews/undercurrent-maniac.png" class="thumbnail-image card-img" style="height: 150px;">
+<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-maniac-640.webp" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">

@@ -1,7 +1,20 @@
 // Site features (moved out of _quarto.yml): title handling, breadcrumbs, reading
 // progress, focus mode, keyboard shortcuts, command palette, reading time and the
 // network graph of pages (data: /assets/graph.json, built by scripts/build_graph.py).
+// d3 is imported only when a graph is needed: the small Connections pane once it comes into
+// view, the large map when it opens (loadD3 below). Pages that never show either load none.
 document.addEventListener('DOMContentLoaded', function() {
+  let d3Promise = null;
+  function loadD3() {
+    if (window.d3) return Promise.resolve(window.d3);
+    if (!d3Promise) {
+      d3Promise = import('/assets/js/vendor/d3-7.9.0.esm.js')
+        .then(m => { window.d3 = m.default; return window.d3; })
+        .catch(err => { d3Promise = null; console.error('Could not load d3:', err); throw err; });
+    }
+    return d3Promise;
+  }
+
   // Hide page title and reading time on index page
   const path = window.location.pathname;
   const isHomePage = path === '/' || path === '/index.html' || path.endsWith('/index.html');
@@ -84,7 +97,14 @@ document.addEventListener('DOMContentLoaded', function() {
     breadcrumbContainer.innerHTML = breadcrumbHTML;
 
     const contentArea = document.querySelector('#quarto-document-content, .content, main, article');
-    if (contentArea) {
+    if (!contentArea) return;
+    // Full-bleed pages hide the breadcrumb, except where the page asks for one
+    // (<main data-rac-crumbs>): there it goes into the page's first column.
+    const wrap = contentArea.hasAttribute('data-rac-crumbs') && contentArea.querySelector('.rac-wrap');
+    if (wrap) {
+      breadcrumbContainer.classList.add('rac-crumbs-in');
+      wrap.insertBefore(breadcrumbContainer, wrap.firstChild);
+    } else {
       contentArea.insertBefore(breadcrumbContainer, contentArea.firstChild);
     }
   }
@@ -94,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // A making-of's way back to its work (.rac-backlink, first in the body) moves up above the
   // title, under the breadcrumb, so it is the first thing on the page. Without JS it stays
   // just below the title block.
-  document.querySelectorAll('.rac-backlink').forEach(el => {
+  document.querySelectorAll('.rac-backlink:not(.rac-backlink-end)').forEach(el => {  // not the copy at the end (makingof.js)
     const head = document.querySelector('#title-block-header');
     if (head && head.parentNode) head.parentNode.insertBefore(el, head);
   });
@@ -458,12 +478,8 @@ document.addEventListener('DOMContentLoaded', function() {
     graphModal.style.visibility = 'visible';
     graphModal.classList.add('active');
 
-    // Initialize graph if not already done
-    if (typeof initGraph === 'function') {
-    initGraph();
-    } else {
-      console.error('initGraph function not found');
-    }
+    // Initialize graph if not already done (d3 first, imported on the first open)
+    loadD3().then(() => initGraph()).catch(() => {});
 
     // Focus trap - prevent body scroll when modal is open
     document.body.style.overflow = 'hidden';
@@ -670,16 +686,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Try immediately
-  if (!tryRenderMiniGraph()) {
-    // Wait for D3 to load
-    let attempts = 0;
-    const checkD3 = setInterval(() => {
-      attempts++;
-      if (tryRenderMiniGraph() || attempts > 50) {
-        clearInterval(checkD3);
+  // Draw the small graph once its pane is (nearly) on screen; a hidden pane (phones, pages
+  // without a margin column) never asks for d3.
+  const miniContainer = document.getElementById('mini-graph-container');
+  if (miniContainer && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        io.disconnect();
+        loadD3().then(tryRenderMiniGraph).catch(() => {});
       }
-    }, 100);
+    }, { rootMargin: '300px 0px' });
+    io.observe(miniContainer);
+  } else if (miniContainer) {
+    loadD3().then(tryRenderMiniGraph).catch(() => {});
   }
 
   // Mobile floating graph button - always available as fallback
@@ -707,7 +726,7 @@ document.addEventListener('DOMContentLoaded', function() {
   let searchFilter = '';
 
   let zoomBehavior = null;
-  let currentTransform = d3.zoomIdentity;
+  let currentTransform = null;  // d3.zoomIdentity until the first zoom (d3 loads later)
 
   function initGraph() {
     if (graphInitialized || typeof d3 === 'undefined') {

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2025-12-15">
-<meta name="description" content="Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often Berlin gets hot, how hot a rare day has become, and what changed.">
+<meta name="description" content="Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often it gets hot there, how hot a rare day has become, and what changed.">
 
 <title>Climate Extremes Explorer: Berlin, 1948 to 2025 – re:current_analytics</title>
 <style>
@@ -79,9 +79,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5351ce4c13b2b468fdfaa15511e833cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-856680832e3f17f9aae64f80b22e1fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,7 +112,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <style>html{ scroll-behavior: smooth; }</style>
 <script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
-<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google. -->
+<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google.
+     The two faces every page uses first (body text, headings) are fetched up front. -->
+<link rel="preload" href="../assets/fonts/ibmplexsans-400-latin1.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../assets/fonts/ibmplexsans-700-latin1.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/components.css">
@@ -123,10 +126,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../assets/js/theme-cookie.js"></script>
 <!-- Article preview cards: previews.css, previews.js (series thumbnails). -->
 <link rel="stylesheet" href="../assets/css/previews.css">
-<!-- d3 7.9.0, self-hosted, as an ES module (assets/js/vendor/): pages with interactive
-     cells may load require.js, which would swallow the plain UMD build; the wrapper
-     never asks require.js. Module scripts run before DOMContentLoaded, as site.js needs. -->
-<script type="module">import d3 from "/assets/js/vendor/d3-7.9.0.esm.js"; window.d3 = d3;</script>
+<!-- d3 7.9.0 (assets/js/vendor/, an ES module) is not loaded here: site.js imports it
+     only when a Connections graph comes into view or the site map opens. -->
 <script src="../assets/graph.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/extras.js"></script>
@@ -139,22 +140,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="Climate Extremes Explorer: Berlin, 1948 to 2025 – re:current_analytics">
-<meta property="og:description" content="Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often Berlin gets hot, how hot a rare day has become, and what changed.">
+<meta property="og:description" content="Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often it gets hot there, how hot a rare day has become, and what changed.">
 <meta property="og:image" content="https://recurrentanalytics.com/assets/brand/og-default.png">
 <meta property="og:site_name" content="re:current_analytics">
 <meta property="og:image:alt" content="re:current_analytics: From hazard data to decisions.">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Climate Extremes Explorer: Berlin, 1948 to 2025 – re:current_analytics">
-<meta name="twitter:description" content="Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often Berlin gets hot, how hot a rare day has become, and what changed.">
+<meta name="twitter:description" content="Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often it gets hot there, how hot a rare day has become, and what changed.">
 <meta name="twitter:image" content="https://recurrentanalytics.com/assets/brand/og-default.png">
 <meta name="twitter:image:alt" content="re:current_analytics: From hazard data to decisions.">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recurrentanalytics.com/models/climate-extremes-explorer.html">
+<meta property="og:url" content="https://recurrentanalytics.com/models/climate-extremes-explorer.html">
 </head>
 
-<body class="nav-fixed rac-hide-desc quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed rac-hide-desc quarto-light"><a class="rac-skip" href="#quarto-document-content">Skip to content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -408,7 +411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often Berlin gets hot, how hot a rare day has become, and what changed.
+    Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often it gets hot there, how hot a rare day has become, and what changed.
   </div>
 </div>
 
@@ -605,12 +608,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-anchor-id="data-and-code">Data and code</h2>
 <p>Daily station climate data (KL) of station 00433 Berlin-Tempelhof, 01 Jan 1948 to 31 Dec 2025, 28,490 days with a measured maximum. Years with fewer than 330 measured days are left out of the yearly figures.</p>
 <p>Datenbasis: Deutscher Wetterdienst (<a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/">opendata.dwd.de</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; yearly values and return levels computed here. The preparation script is <code>scripts/prepare_model_data.py</code> in the site’s repository.</p>
+<p>The same question for other places: <a href="how-rare/">How rare was that?</a></p>
+<p class="rac-underneath">Underneath: <a href="../notes/undercurrent-gleick.html">A seagull, a butterfly, a flood</a> · <a href="../notes/undercurrent-burtynsky.html">Water, absent</a></p>
 
 
 <!-- -->
 
 </section>
 
+<nav class="rac-pagenav" aria-label="Work"><a href="/work/">All work →</a></nav>
 </main> <!-- /main -->
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB0aHJlc2hvbGQgPSBJbnB1dHMucmFuZ2UoWzI1LCAzNV0sIHt2YWx1ZTogMzAsIHN0ZXA6IDAuNSwgbGFiZWw6IFwiVGhyZXNob2xkICjCsEMpXCJ9KVxudmlld29mIG1pbkRheXMgPSBJbnB1dHMucmFuZ2UoWzEsIDddLCB7dmFsdWU6IDMsIHN0ZXA6IDEsIGxhYmVsOiBcIkF0IGxlYXN0IChkYXlzIGluIGEgcm93KVwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNwZWxscyA9IHtcbiAgY29uc3Qgcm93cyA9IHRyYW5zcG9zZShkYXlzKTtcbiAgY29uc3QgYnlZZWFyID0gbmV3IE1hcChhbm51YWwueWVhci5tYXAoKHkpID0+IFt5LCAwXSkpO1xuICBsZXQgcnVuID0gMCwgeWVhciA9IG51bGw7XG4gIGNvbnN0IGNsb3NlID0gKCkgPT4geyBpZiAocnVuID49IG1pbkRheXMgJiYgYnlZZWFyLmhhcyh5ZWFyKSkgYnlZZWFyLnNldCh5ZWFyLCBieVllYXIuZ2V0KHllYXIpICsgMSk7IHJ1biA9IDA7IH07XG4gIGZvciAoY29uc3QgZCBvZiByb3dzKSB7XG4gICAgaWYgKGQueWVhciAhPT0geWVhcikgeyBjbG9zZSgpOyB5ZWFyID0gZC55ZWFyOyB9XG4gICAgaWYgKGQudG1heF9jID49IHRocmVzaG9sZCkgcnVuICs9IDE7IGVsc2UgY2xvc2UoKTtcbiAgfVxuICBjbG9zZSgpO1xuICBjb25zdCBvdXQgPSBBcnJheS5mcm9tKGJ5WWVhciwgKFt5ZWFyLCBuXSkgPT4gKHt5ZWFyLCBufSkpO1xuICByZXR1cm4gb3V0Lm1hcCgoZCwgaSkgPT4gKHsuLi5kLCBtZWFuOiBkMy5tZWFuKG91dC5zbGljZShNYXRoLm1heCgwLCBpIC0gNyksIGkgKyA4KSwgKGUpID0+IGUubil9KSk7XG59XG5zcGVsbHNFYXJseSA9IGQzLm1lYW4oc3BlbGxzLmZpbHRlcigoZCkgPT4gZC55ZWFyID49IDE5NTEgJiYgZC55ZWFyIDw9IDE5ODApLCAoZCkgPT4gZC5uKVxuc3BlbGxzTGF0ZSA9IGQzLm1lYW4oc3BlbGxzLmZpbHRlcigoZCkgPT4gZC55ZWFyID49IDE5OTYgJiYgZC55ZWFyIDw9IDIwMjUpLCAoZCkgPT4gZC5uKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiUGxvdC5wbG90KHt3aWR0aCxcbiAgaGVpZ2h0OiAzMDAsIG1hcmdpbkxlZnQ6IDQwLFxuICB4OiB7bGFiZWw6IG51bGwsIHRpY2tGb3JtYXQ6IFwiZFwifSxcbiAgeToge2xhYmVsOiBcIkhvdCBzcGVsbHMgcGVyIHllYXJcIiwgZ3JpZDogdHJ1ZX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5yZWN0WShzcGVsbHMsIHt4MTogKGQpID0+IGQueWVhciAtIDAuNCwgeDI6IChkKSA9PiBkLnllYXIgKyAwLjQsIHk6IFwiblwiLCBmaWxsOiBcIiNlOGEzM2FcIiwgdGlwOiB0cnVlLFxuICAgICAgdGl0bGU6IChkKSA9PiBgJHtkLnllYXJ9OiAke2Qubn0gaG90IHNwZWxsJHtkLm4gPT09IDEgPyBcIlwiIDogXCJzXCJ9YH0pLFxuICAgIFBsb3QubGluZVkoc3BlbGxzLCB7eDogXCJ5ZWFyXCIsIHk6IFwibWVhblwiLCBzdHJva2U6IFwiY3VycmVudENvbG9yXCIsIHN0cm9rZVdpZHRoOiAyfSksXG4gICAgUGxvdC5ydWxlWShbMF0pXG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtZGAqKiR7c3BlbGxzRWFybHkudG9GaXhlZCgxKX0qKiBob3Qgc3BlbGxzIGEgeWVhciBpbiAxOTUxIHRvIDE5ODAsICoqJHtzcGVsbHNMYXRlLnRvRml4ZWQoMSl9KiogaW4gMTk5NiB0byAyMDI1LCB3aXRoIHlvdXIgZGVmaW5pdGlvbiAoJHt0aHJlc2hvbGR9IMKwQyBvbiBhdCBsZWFzdCAke21pbkRheXN9IGRheSR7bWluRGF5cyA9PT0gMSA/IFwiXCIgOiBcInNcIn0gaW4gYSByb3cpLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7d2lkdGgsXG4gIGhlaWdodDogMTIwLCBtYXJnaW5MZWZ0OiAwLCBtYXJnaW5SaWdodDogMCxcbiAgeDoge2xhYmVsOiBudWxsLCB0aWNrRm9ybWF0OiAoZCkgPT4gZCAlIDEwID09PSAwID8gU3RyaW5nKGQpIDogXCJcIiwgdGlja1NpemU6IDB9LFxuICB5OiB7YXhpczogbnVsbH0sXG4gIGNvbG9yOiB7dHlwZTogXCJkaXZlcmdpbmdcIiwgc2NoZW1lOiBcIlJkQnVcIiwgcmV2ZXJzZTogdHJ1ZSwgcGl2b3Q6IGQzLm1lYW4oYW5udWFsLnRtZWFuKX0sXG4gIG1hcmtzOiBbUGxvdC5iYXJZKGFubnVhbC55ZWFyLm1hcCgoeSwgaSkgPT4gKHt5ZWFyOiB5LCB0OiBhbm51YWwudG1lYW5baV19KSksXG4gICAge3g6IFwieWVhclwiLCB5OiAxLCBmaWxsOiBcInRcIiwgaW5zZXQ6IDAsIHRpcDogdHJ1ZSwgdGl0bGU6IChkKSA9PiBgJHtkLnllYXJ9OiAke2QudC50b0ZpeGVkKDEpfSDCsENgfSldXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiUGxvdC5wbG90KHt3aWR0aCxcbiAgaGVpZ2h0OiAzMDAsIG1hcmdpbkxlZnQ6IDQ0LFxuICB4OiB7dHlwZTogXCJsb2dcIiwgbGFiZWw6IFwiUmV0dXJuIHBlcmlvZCAoeWVhcnMpXCIsIHRpY2tzOiBbMiwgNSwgMTAsIDIwLCA1MCwgMTAwXSwgdGlja0Zvcm1hdDogXCJkXCJ9LFxuICB5OiB7bGFiZWw6IFwiRGFpbHkgbWF4aW11bSAowrBDKVwiLCBncmlkOiB0cnVlfSxcbiAgY29sb3I6IHtsZWdlbmQ6IHRydWUsIGRvbWFpbjogW1wiMTk1MSB0byAxOTgwXCIsIFwiMTk5NiB0byAyMDI1XCJdLCByYW5nZTogW1wiIzZlYjZmZlwiLCBcIiNlMDVhNGZcIl19LFxuICBtYXJrczogW1xuICAgIFBsb3QubGluZSh0cmFuc3Bvc2UocmV0dXJucyksIHt4OiBcInBlcmlvZFwiLCB5OiBcImxldmVsXCIsIHN0cm9rZTogXCJ3aW5kb3dcIiwgc3Ryb2tlV2lkdGg6IDIuNX0pLFxuICAgIFBsb3QuZG90KHRyYW5zcG9zZShyZXR1cm5zKSwge3g6IFwicGVyaW9kXCIsIHk6IFwibGV2ZWxcIiwgZmlsbDogXCJ3aW5kb3dcIiwgcjogNCwgdGlwOiB0cnVlLFxuICAgICAgdGl0bGU6IChkKSA9PiBgJHtkLndpbmRvd306ICR7ZC5sZXZlbC50b0ZpeGVkKDEpfSDCsEMgb25jZSBpbiAke2QucGVyaW9kfSB5ZWFyc2B9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiUGxvdC5wbG90KHt3aWR0aCxcbiAgaGVpZ2h0OiAyMjAsIG1hcmdpbkxlZnQ6IDQwLFxuICB4OiB7bGFiZWw6IG51bGwsIHRpY2tGb3JtYXQ6IFwiZFwifSxcbiAgLy8gT25lIGRheSBvZiBoZWFkcm9vbSBhYm92ZSB0aGUgdGFsbGVzdCBiYXIsIHJvdW5kZWQgdXAgdG8gYSB3aG9sZSB0aWNrLlxuICB5OiB7bGFiZWw6IFwiRGF5cyB3aXRoIDIwIG1tIG9yIG1vcmVcIiwgZ3JpZDogdHJ1ZSwgZG9tYWluOiBbMCwgZDMubWF4KGFubnVhbC53ZXQyMCkgKyAxXSwgbmljZTogdHJ1ZSxcbiAgICAgIHRpY2tGb3JtYXQ6IFwiZFwifSxcbiAgbWFya3M6IFtQbG90LnJlY3RZKGFubnVhbC55ZWFyLm1hcCgoeSwgaSkgPT4gKHt5ZWFyOiB5LCBuOiBhbm51YWwud2V0MjBbaV19KSksXG4gICAge3gxOiAoZCkgPT4gZC55ZWFyIC0gMC40LCB4MjogKGQpID0+IGQueWVhciArIDAuNCwgeTogXCJuXCIsIGZpbGw6IFwiIzZlYjZmZlwiLCB0aXA6IHRydWUsXG4gICAgIHRpdGxlOiAoZCkgPT4gYCR7ZC55ZWFyfTogJHtkLm59IGRheSR7ZC5uID09PSAxID8gXCJcIiA6IFwic1wifWB9KSwgUGxvdC5ydWxlWShbMF0pXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndGhyZXNob2xkJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21pbkRheXMnKSJ9XX0=
@@ -1079,13 +1085,13 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
-  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Climate Extremes Explorer: Berlin, 1948 to 2025"</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> 2025-12-15</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="an">date-modified:</span><span class="co"> 2026-11-18</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [climate, extremes, heat, observations]</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often Berlin gets hot, how hot a rare day has become, and what changed."</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Seventy-eight years of daily measurements at Berlin-Tempelhof. Set your own definition of a hot spell and see how often it gets hot there, how hot a rare day has become, and what changed."</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
@@ -1310,6 +1316,12 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb8-244"><a href="#cb8-244" aria-hidden="true" tabindex="-1"></a>Datenbasis: Deutscher Wetterdienst (<span class="co">[</span><span class="ot">opendata.dwd.de</span><span class="co">](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/)</span>),</span>
 <span id="cb8-245"><a href="#cb8-245" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">CC BY 4.0</span><span class="co">](https://creativecommons.org/licenses/by/4.0/)</span>; yearly values and return levels computed here. The preparation script is</span>
 <span id="cb8-246"><a href="#cb8-246" aria-hidden="true" tabindex="-1"></a><span class="in">`scripts/prepare_model_data.py`</span> in the site's repository.</span>
+<span id="cb8-247"><a href="#cb8-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-248"><a href="#cb8-248" aria-hidden="true" tabindex="-1"></a>The same question for other places: <span class="co">[</span><span class="ot">How rare was that?</span><span class="co">](how-rare/)</span></span>
+<span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb8-251"><a href="#cb8-251" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;p class="rac-underneath"&gt;Underneath: &lt;a href="/notes/undercurrent-gleick.html"&gt;A seagull, a butterfly, a flood&lt;/a&gt; · &lt;a href="/notes/undercurrent-burtynsky.html"&gt;Water, absent&lt;/a&gt;&lt;/p&gt;</span></span>
+<span id="cb8-252"><a href="#cb8-252" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

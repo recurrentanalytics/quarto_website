@@ -6,6 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Port Augusta energy diorama · Showcases · re:current_analytics</title>
 <meta name="description" content="A small 3D Port Augusta, South Australia, whose solar farms, wind farms and battery follow one real day of AEMO 5-minute data, with the real South Australian price above it.">
+<!-- Address and link preview (Quarto pages get theirs from Quarto and scripts/finish_site.py). -->
+<link rel="canonical" href="https://recurrentanalytics.com/showcases/port-augusta/">
+<meta property="og:url" content="https://recurrentanalytics.com/showcases/port-augusta/">
+<meta property="og:title" content="Port Augusta energy diorama">
+<meta property="og:description" content="A small 3D Port Augusta, South Australia, whose solar farms, wind farms and battery follow one real day of AEMO 5-minute data, with the real South Australian price above it.">
+<meta property="og:image" content="https://recurrentanalytics.com/showcases/port-augusta/preview.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta property="og:site_name" content="re:current_analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Port Augusta energy diorama">
+<meta name="twitter:description" content="A small 3D Port Augusta, South Australia, whose solar farms, wind farms and battery follow one real day of AEMO 5-minute data, with the real South Australian price above it.">
+<meta name="twitter:image" content="https://recurrentanalytics.com/showcases/port-augusta/preview.jpg">
 <meta name="theme-color" content="#0b0f14">
 <style>
 :root {
@@ -31,6 +44,10 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 .mark a { pointer-events: auto; text-decoration: none; font: 600 14px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .mark span { font-size: 12px; opacity: 0.8; }
+/* "Showcase 4 of 4" links to /showcases/; the info panel ends with the way to the other showcases. */
+.mark span a { font: inherit; text-decoration: underline; text-decoration-color: var(--amber); }
+.pagenav { margin: 14px 0 6px; padding-top: 6px; border-top: 1px solid var(--line); font: 600 13px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.pagenav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--amber); }
 /* The way to the making-of, under the name; the box in the info panel leads there too. */
 .mark a.howto { display: inline-flex; align-self: flex-start; align-items: center; min-height: 24px; font: 600 12px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color: var(--amber); }
@@ -80,7 +97,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
   background: rgba(11, 15, 20, 0.86); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px 8px;
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); max-height: calc(100% - 140px); overflow: auto; z-index: 3;
 }
-.panel h1 { font-size: 17px; margin: 12px 0 4px; }
+/* One h1 (the info panel); the game and no-WebGL panels head with an h2 of the same size. */
+.panel h1, .panel h2.panel-title { font-size: 17px; margin: 12px 0 4px; }
 .panel h2 { font-size: 14px; margin: 14px 0 2px; }
 .panel p { margin: 8px 0 10px; }
 .panel .src { padding-left: 18px; margin: 6px 0; font-size: 13px; }
@@ -167,7 +185,7 @@ body.capture .mark, body.capture .icon, body.capture .playbtn, body.capture .pan
 
 <header class="mark">
   <a href="../../">re:current_analytics</a>
-  <span>Showcase 4 of 4 · Port Augusta</span>
+  <span><a class="rac-kicker-link" href="../">Showcase 4 of 4</a> · Real place, real data</span>
   <a class="howto" href="../port-augusta-how-it-works/">How it's built →</a>
 </header>
 
@@ -246,6 +264,7 @@ body.capture .mark, body.capture .icon, body.capture .playbtn, body.capture .pan
     Made with own WebGL code, no library. The terrain and map extract in <code>data/scene.json</code>, <code>data/terrain.bin</code>, <code>data/relief.jpg</code> (slopes from the same heights, sea from the OpenStreetMap coastline) and <code>data/water.png</code> (the water outline from the satellite pass, filtered with the heights and the OpenStreetMap sea area) is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> (map) and CC BY 4.0 (heights, satellite data);
     <code>data/ground.jpg</code>, <code>data/mid.jpg</code> and <code>data/outer.jpg</code> (the satellite picture), <code>data/midwater.png</code> and <code>data/outerwater.png</code> (water outlines from it, filtered with the heights), <code>data/outer.bin</code> (heights of the wider land) and <code>data/detail/</code> (the fine ground detail) under CC BY 4.0 with the credits above;
     <code>data/buildings.bin</code> (building outlines: OpenStreetMap's, and Microsoft's where OpenStreetMap has none, marked per building) is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>; the Microsoft outlines come from data under the <a href="https://cdla.dev/permissive-2-0/">CDLA Permissive 2.0</a>.</p>
+  <nav class="pagenav" aria-label="Showcases"><a href="../mekong-coast.html" rel="prev">← Previous</a> · <a href="../">All showcases</a></nav>
 </section>
 
 <div class="clock" id="clock" role="slider" tabindex="0" aria-label="Time of day; drag around the clock" aria-valuemin="0" aria-valuemax="287">
@@ -282,14 +301,14 @@ body.capture .mark, body.capture .icon, body.capture .playbtn, body.capture .pan
   </div>
 </div>
 <section id="game-intro" class="panel gamepanel" hidden>
-  <h1>Run the battery yourself</h1>
+  <h2 class="panel-title">Run the battery yourself</h2>
   <p>You run the Lincoln Gap battery through this day, at the day's real prices. The day passes in two minutes
     and you see the price only up to now. Buy power when it is cheap (charge), sell it when it is dear (discharge).</p>
   <p id="game-rules"></p>
   <p><button id="game-go" class="game-main" type="button">Start</button> <button id="game-cancel" type="button">Not now</button></p>
 </section>
 <section id="game-end" class="panel gamepanel" tabindex="-1" hidden>
-  <h1>Your day with the battery</h1>
+  <h2 class="panel-title">Your day with the battery</h2>
   <p class="game-result"><span>You</span><strong id="end-you"></strong><small id="end-you-note"></small></p>
   <p class="game-result"><span>Best possible</span><strong id="end-best"></strong><small id="end-best-note"></small></p>
   <p class="game-result"><span>The real battery's readings at these prices</span><strong id="end-real"></strong><small id="end-real-note"></small></p>
@@ -311,7 +330,7 @@ body.capture .mark, body.capture .icon, body.capture .playbtn, body.capture .pan
 
 <div id="still" class="still" hidden><button id="still-play" type="button">▶ Play the day</button></div>
 <section id="nogl" class="panel nogl" hidden>
-  <h1>Port Augusta</h1>
+  <h2 class="panel-title">Port Augusta</h2>
   <p>This diorama needs WebGL2, which this browser does not offer.</p>
 </section>
 <p id="debug" class="debug" hidden></p>

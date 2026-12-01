@@ -44,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5351ce4c13b2b468fdfaa15511e833cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f03ef2a2600758f742bfe80b9d85d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-856680832e3f17f9aae64f80b22e1fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ae1db91519e4c9e69640d5f3864407e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,7 +75,10 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
-<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google. -->
+<!-- Fonts are self-hosted (assets/fonts/, SIL OFL): no visitor request goes to Google.
+     The two faces every page uses first (body text, headings) are fetched up front. -->
+<link rel="preload" href="../assets/fonts/ibmplexsans-400-latin1.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../assets/fonts/ibmplexsans-700-latin1.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/components.css">
@@ -86,10 +89,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../assets/js/theme-cookie.js"></script>
 <!-- Article preview cards: previews.css, previews.js (series thumbnails). -->
 <link rel="stylesheet" href="../assets/css/previews.css">
-<!-- d3 7.9.0, self-hosted, as an ES module (assets/js/vendor/): pages with interactive
-     cells may load require.js, which would swallow the plain UMD build; the wrapper
-     never asks require.js. Module scripts run before DOMContentLoaded, as site.js needs. -->
-<script type="module">import d3 from "/assets/js/vendor/d3-7.9.0.esm.js"; window.d3 = d3;</script>
+<!-- d3 7.9.0 (assets/js/vendor/, an ES module) is not loaded here: site.js imports it
+     only when a Connections graph comes into view or the site map opens. -->
 <script src="../assets/graph.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/extras.js"></script>
@@ -115,9 +116,11 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recurrentanalytics.com/showcases/mekong-coast.html">
+<meta property="og:url" content="https://recurrentanalytics.com/showcases/mekong-coast.html">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a class="rac-skip" href="#quarto-document-content">Skip to content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -382,7 +385,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p class="rac-kicker">Showcase 3 of 4 · policy and decisions</p>
+<p class="rac-kicker"><a class="rac-kicker-link" href="/showcases/">Showcase 3 of 4</a> · Policy and decisions</p>
 <p class="rac-lead">The Mekong Delta feeds a country and keeps losing its edge to the sea. Satellites have watched it since the 1980s. Here is what they show, why it happens, and what the choice between a dyke and a mangrove belt really depends on.</p>
 <p class="rac-howto-top"><a href="mekong-how-it-works/">How it's built →</a></p>
 <section id="see-it" class="level2">
@@ -419,7 +422,7 @@ ul.task-list li input[type="checkbox"] {
   <figcaption>Where the vegetation edge stood each dry season, relative to the first clear years. Up is towards the sea (growth), down is towards land (loss). Median over the coast-normal transects that find an edge in most years; years with clouds or gaps over more than 15% of the box, or with too few transects, are left out.</figcaption>
 </figure>
 <div class="mk-method">
-<p><strong>How this was measured.</strong> Landsat 5, 7, 8 and 9 surface reflectance, December to April (the dry season), up to five of the clearest, least hazy scenes per year, cloud and shadow removed, per-pixel median. Along transects every 90 m, the edge is the first point, coming from the sea, where the vegetation index (NDVI 0.3 or more, with bright near-infrared) stays high for 75 m. We use the vegetation edge, not the waterline: on these mudflats the waterline moves a long way with the tide, the mangrove edge does not. What it cannot see: a dyke stops the edge from moving, so “no change” in front of a dyke is not “stable”; new planting shows up as growth; pixels are 30 m, so a single year’s step of less than about 30 m is noise. The rate is a trend per transect (Theil–Sen, which a few bad years cannot drag), then the median over the transects in the box; the range shows the middle half of them.</p>
+<p><strong>How this was measured.</strong> Landsat 5, 7, 8 and 9 surface reflectance, December to April (the dry season), up to five of the clearest, least hazy scenes per year, cloud and shadow removed, per-pixel median. Along transects every 90 m, the edge is the first point, coming from the sea, where the vegetation index (NDVI 0.3 or more, with bright near-infrared) stays high for 75 m. I use the vegetation edge, not the waterline: on these mudflats the waterline moves a long way with the tide, the mangrove edge does not. What it cannot see: a dyke stops the edge from moving, so “no change” in front of a dyke is not “stable”; new planting shows up as growth; pixels are 30 m, so a single year’s step of less than about 30 m is noise. The rate is a trend per transect (Theil–Sen, which a few bad years cannot drag), then the median over the transects in the box; the range shows the middle half of them.</p>
 </div>
 </section>
 <section id="why" class="level2">
@@ -484,8 +487,8 @@ ul.task-list li input[type="checkbox"] {
     <p class="mk-src">Phan et al. 2015; Albers &amp; Schmitt 2015.</p>
   </div>
 </div>
-<p><strong>What it costs: we don’t show a number.</strong> We found no open, like-for-like comparison of the cost per kilometre of a dyke and a mangrove belt in the delta. The figures in the press cover different works and periods, so dividing them would mislead.</p>
-<p>Vietnam’s government made working with nature, not against it, a guiding principle for the delta in 2017 (Resolution 120/NQ-CP, in our words). The satellite record above shows where that is hardest: where the mud has already gone.</p>
+<p><strong>What it costs: I don’t show a number.</strong> I found no open, like-for-like comparison of the cost per kilometre of a dyke and a mangrove belt in the delta. The figures in the press cover different works and periods, so dividing them would mislead.</p>
+<p>Vietnam’s government made working with nature, not against it, a guiding principle for the delta in 2017 (Resolution 120/NQ-CP, in my words). The satellite record above shows where that is hardest: where the mud has already gone.</p>
 </section>
 <section id="sources" class="level2">
 <h2 data-anchor-id="sources">Sources and credits</h2>
@@ -514,11 +517,13 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="rac-howto-kicker">How it’s built</span></p>
 <p>How the measurement is made, with its code and a reading list: <a href="mekong-how-it-works/">A coastline measured from space, taken apart</a>.</p>
 </div>
+<p>For a made-up coast to play with: <a href="../playground/mangrove/">Mangrove coast</a>.</p>
 <p class="rac-underneath">Underneath: <a href="../notes/undercurrent-nausicaa.html">Nausicaä, on paper</a> · <a href="../notes/undercurrent-burtynsky.html">Water, absent</a></p>
 
 
 </section>
 
+<nav class="rac-pagenav" aria-label="Showcases"><a href="/showcases/trigger-lab-mozambique.html" rel="prev">← Previous</a> · <a href="/showcases/">All showcases</a> · <a href="/showcases/port-augusta/" rel="next">Next →</a></nav>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

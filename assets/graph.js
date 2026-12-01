@@ -21,7 +21,7 @@ window.RAC_GRAPH = {
   },
   {
    "id": "how-this-site-is-made",
-   "label": "How this site is made",
+   "label": "Colophon: how this site is made",
    "path": "/how-this-site-is-made.html",
    "cat": "nav"
   },
@@ -213,6 +213,10 @@ window.RAC_GRAPH = {
   },
   {
    "source": "about",
+   "target": "models/climate-extremes-explorer"
+  },
+  {
+   "source": "about",
    "target": "projects/livelines"
   },
   {
@@ -354,6 +358,26 @@ window.RAC_GRAPH = {
   {
    "source": "library/index",
    "target": "contact/index"
+  },
+  {
+   "source": "models/climate-extremes-explorer",
+   "target": "models/how-rare/index"
+  },
+  {
+   "source": "models/climate-extremes-explorer",
+   "target": "notes/undercurrent-burtynsky"
+  },
+  {
+   "source": "models/climate-extremes-explorer",
+   "target": "notes/undercurrent-gleick"
+  },
+  {
+   "source": "models/heatwave-prices-de-lu",
+   "target": "notes/undercurrent-statistical-rethinking"
+  },
+  {
+   "source": "models/how-rare/index",
+   "target": "models/climate-extremes-explorer"
   },
   {
    "source": "notes/index",
@@ -526,6 +550,10 @@ window.RAC_GRAPH = {
   {
    "source": "projects/livelines",
    "target": "projects/livelines-how-it-works/index"
+  },
+  {
+   "source": "projects/livelines",
+   "target": "showcases/maria-2017-puerto-rico"
   },
   {
    "source": "projects/livelines-how-it-works/index",

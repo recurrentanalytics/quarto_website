@@ -1,5 +1,6 @@
 // Making-of articles (pages with a .rac-backlink): a jump list to the sections on screens
-// where Quarto's table of contents is hidden, and the long side parts (reading guide, data
+// where Quarto's table of contents is hidden (it sticks under the menu bar, or at the very top
+// while the bar is slid away: styles.scss), the way back repeated at the end, and the long side parts (reading guide, data
 // and credits, references) folded into <details>, closed on phones and open on wider screens.
 // The headings stay where they are, the text is not changed or moved. Without JS the page is
 // the plain article.
@@ -57,6 +58,14 @@
         if (ev.target.closest('a')) det.open = false;
       });
       back.parentNode.insertBefore(nav, back.nextSibling);
+    }
+
+    // The way back again at the end of the article, so a long read does not end in a dead end.
+    var main = back.closest('main');
+    if (main && !main.querySelector('.rac-backlink-end')) {
+      var end = back.cloneNode(true);
+      end.classList.add('rac-backlink-end');
+      main.appendChild(end);
     }
 
     // A link into a closed fold (a section link, a citation, an address with #) opens it.
