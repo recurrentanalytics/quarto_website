@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-24b0758b90a224f57df60ff6fa6feda5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-08629fe40d577f403fb04c7e3a5a4fb8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-2176c7b6cf1c426af5b176e61f5830fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-08629fe40d577f403fb04c7e3a5a4fb8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d447cf98c32c8457015cfdc17041aa3a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8efa9c38fac7cefbb64d896355c2354a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d447cf98c32c8457015cfdc17041aa3a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,20 +79,20 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-notes-list .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-title','listing-description','listing-categories','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-notes-list'] = new List('listing-notes-list', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -535,191 +535,176 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </section>
-
-
-
-
-<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796208063627" data-listing-date-modified-sort="1796208063000" data-listing-reading-time-sort="3" data-listing-word-count-sort="435">
-<a href="../notes/undercurrent-gleick.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-gleick-640.webp" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-A seagull, a butterfly, a flood
-</h5>
-<div class="listing-reading-time card-text text-muted">3 min</div>
+<div id="listing-notes-list" class="rac-note-rows quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796208770674" data-listing-date-modified-sort="1796208770000" data-listing-reading-time-sort="3" data-listing-word-count-sort="435">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notes/undercurrent-gleick.html" class="no-external">A seagull, a butterfly, a flood</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('dW5kZXIlM0FjdXJyZW50'); return false;">under:current</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="delink listing-description"><a href="../notes/undercurrent-gleick.html" class="no-external">
 <p>James Gleick’s books, from Chaos to The Telephone: science told through the people who did it.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="../notes/undercurrent-gleick.html" class="no-external">
+<div class="listing-reading-time">3 min</div>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208063626" data-listing-date-modified-sort="1796208063000" data-listing-reading-time-sort="1" data-listing-word-count-sort="177">
-<a href="../notes/undercurrent-burtynsky.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-burtynsky-640.webp" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Water, absent
-</h5>
-<div class="listing-reading-time card-text text-muted">1 min</div>
+<div class="quarto-post image-right" data-index="1" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208770674" data-listing-date-modified-sort="1796208770000" data-listing-reading-time-sort="1" data-listing-word-count-sort="177">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notes/undercurrent-burtynsky.html" class="no-external">Water, absent</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('dW5kZXIlM0FjdXJyZW50'); return false;">under:current</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="delink listing-description"><a href="../notes/undercurrent-burtynsky.html" class="no-external">
 <p>Edward Burtynsky’s Water, in a few lines.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="../notes/undercurrent-burtynsky.html" class="no-external">
+<div class="listing-reading-time">1 min</div>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208063628" data-listing-date-modified-sort="1796208063000" data-listing-reading-time-sort="3" data-listing-word-count-sort="477">
-<a href="../notes/undercurrent-statistical-rethinking.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-statistical-rethinking-640.webp" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Haunted DAGs and spurious waffles
-</h5>
-<div class="listing-reading-time card-text text-muted">3 min</div>
+<div class="quarto-post image-right" data-index="2" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208770676" data-listing-date-modified-sort="1796208770000" data-listing-reading-time-sort="3" data-listing-word-count-sort="477">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notes/undercurrent-statistical-rethinking.html" class="no-external">Haunted DAGs and spurious waffles</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('dW5kZXIlM0FjdXJyZW50'); return false;">under:current</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="delink listing-description"><a href="../notes/undercurrent-statistical-rethinking.html" class="no-external">
 <p>McElreath’s Statistical Rethinking: a statistics book with jokes in the chapter titles, a golem at the start, and one thing I would argue with.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="../notes/undercurrent-statistical-rethinking.html" class="no-external">
+<div class="listing-reading-time">3 min</div>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="3" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796208063627" data-listing-date-modified-sort="1796208063000" data-listing-reading-time-sort="3" data-listing-word-count-sort="531">
-<a href="../notes/undercurrent-herzog.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-herzog-640.webp" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Ice, fire, jungle, voice
-</h5>
-<div class="listing-reading-time card-text text-muted">3 min</div>
+<div class="quarto-post image-right" data-index="3" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795215600000" data-listing-file-modified-sort="1796208770675" data-listing-date-modified-sort="1796208770000" data-listing-reading-time-sort="3" data-listing-word-count-sort="531">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notes/undercurrent-herzog.html" class="no-external">Ice, fire, jungle, voice</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('dW5kZXIlM0FjdXJyZW50'); return false;">under:current</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="delink listing-description"><a href="../notes/undercurrent-herzog.html" class="no-external">
 <p>Werner Herzog’s films as one body of work: landscapes at their limit and the people who go there. No spoilers.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="../notes/undercurrent-herzog.html" class="no-external">
+<div class="listing-reading-time">3 min</div>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="4" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208063626" data-listing-date-modified-sort="1796208063000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1346">
-<a href="../notes/undercurrent-complexity-compendium.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-complexity-compendium-640.webp" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Eighty-nine papers and a sandpile
-</h5>
-<div class="listing-reading-time card-text text-muted">7 min</div>
+<div class="quarto-post image-right" data-index="4" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208770674" data-listing-date-modified-sort="1796208770000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1346">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notes/undercurrent-complexity-compendium.html" class="no-external">Eighty-nine papers and a sandpile</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('dW5kZXIlM0FjdXJyZW50'); return false;">under:current</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="delink listing-description"><a href="../notes/undercurrent-complexity-compendium.html" class="no-external">
 <p>The Santa Fe Institute’s four-volume Foundational Papers in Complexity Science: the climate book hidden inside it, two favourites and an argument.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="../notes/undercurrent-complexity-compendium.html" class="no-external">
+<div class="listing-reading-time">7 min</div>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208063627" data-listing-date-modified-sort="1796208063000" data-listing-reading-time-sort="3" data-listing-word-count-sort="515">
-<a href="../notes/undercurrent-nausicaa.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-nausicaa-640.webp" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Nausicaä, on paper
-</h5>
-<div class="listing-reading-time card-text text-muted">3 min</div>
+<div class="quarto-post image-right" data-index="5" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208770675" data-listing-date-modified-sort="1796208770000" data-listing-reading-time-sort="3" data-listing-word-count-sort="515">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notes/undercurrent-nausicaa.html" class="no-external">Nausicaä, on paper</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('dW5kZXIlM0FjdXJyZW50'); return false;">under:current</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="delink listing-description"><a href="../notes/undercurrent-nausicaa.html" class="no-external">
 <p>Why Miyazaki’s manga is worth reading even if you know the film, without giving anything away.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="../notes/undercurrent-nausicaa.html" class="no-external">
+<div class="listing-reading-time">3 min</div>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="6" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208063628" data-listing-date-modified-sort="1796208063000" data-listing-reading-time-sort="4" data-listing-word-count-sort="717">
-<a href="../notes/undercurrent-penguin-science-fiction.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-penguin-science-fiction-640.webp" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-A shelf of strange books
-</h5>
-<div class="listing-reading-time card-text text-muted">4 min</div>
+<div class="quarto-post image-right" data-index="6" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208770675" data-listing-date-modified-sort="1796208770000" data-listing-reading-time-sort="4" data-listing-word-count-sort="717">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notes/undercurrent-penguin-science-fiction.html" class="no-external">A shelf of strange books</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('dW5kZXIlM0FjdXJyZW50'); return false;">under:current</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="delink listing-description"><a href="../notes/undercurrent-penguin-science-fiction.html" class="no-external">
 <p>Penguin’s science fiction series: forgotten and translated books next to the classics, and four to start with. No spoilers.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="../notes/undercurrent-penguin-science-fiction.html" class="no-external">
+<div class="listing-reading-time">4 min</div>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="7" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208063627" data-listing-date-modified-sort="1796208063000" data-listing-reading-time-sort="4" data-listing-word-count-sort="692">
-<a href="../notes/undercurrent-maniac.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img height="336" width="640" alt="" loading="lazy" src="../notes/previews/undercurrent-maniac-640.webp" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-MANIAC, twice
-</h5>
-<div class="listing-reading-time card-text text-muted">4 min</div>
+<div class="quarto-post image-right" data-index="7" data-categories="dW5kZXIlM0FjdXJyZW50" data-listing-date-sort="1795129200000" data-listing-file-modified-sort="1796208770675" data-listing-date-modified-sort="1796208770000" data-listing-reading-time-sort="4" data-listing-word-count-sort="692">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../notes/undercurrent-maniac.html" class="no-external">MANIAC, twice</a>
+</h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('dW5kZXIlM0FjdXJyZW50'); return false;">under:current</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="delink listing-description"><a href="../notes/undercurrent-maniac.html" class="no-external">
 <p>Benjamín Labatut’s novel about John von Neumann and the machines that came after him, in English and in his own Spanish. Premise only.</p>
+</a></div>
 </div>
+<div class="metadata">
+<a href="../notes/undercurrent-maniac.html" class="no-external">
+<div class="listing-reading-time">4 min</div>
+</a>
 </div>
-</div></a>
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</div>
+
+
+
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
