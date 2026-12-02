@@ -440,7 +440,7 @@
     var bg = '#0b0f14', ink = '#e9eef3', muted = '#93a1b1', line = '#1c2531', acc = '#f5b02e', c1 = '#6eb6ff', c2 = '#ff7a5c';
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     g.textBaseline = 'alphabetic';
-    var mono = '"IBM Plex Mono", ui-monospace, monospace', sans = '"IBM Plex Sans", system-ui, sans-serif';
+    var mono = '"IBM Plex Mono", ui-monospace, monospace', sans = '"Hanken Grotesk", system-ui, sans-serif';
     g.fillStyle = acc; g.font = '500 22px ' + mono; g.fillText('HOW RARE WAS THAT?', 64, 78);
     g.fillStyle = ink; g.font = '700 64px ' + sans;
     g.fillText(fmtV(a.x, v), 64, 160);

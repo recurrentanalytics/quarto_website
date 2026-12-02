@@ -212,7 +212,7 @@ img[height][height<100] {
 }
 
 .code-block-title {
-  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-family: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
   color: #666;

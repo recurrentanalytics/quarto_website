@@ -4,7 +4,7 @@
 
 .mk-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .mk-tabs button {
-  font: 500 0.85rem/1.2 "IBM Plex Sans", system-ui, sans-serif;
+  font: 500 0.85rem/1.2 "Hanken Grotesk", system-ui, sans-serif;
   color: var(--rac-ink-2); background: var(--rac-surface);
   border: 1px solid var(--rac-line); border-radius: 999px; padding: 6px 12px; cursor: pointer;
 }
@@ -65,7 +65,7 @@
 .mk-chart-svg .mk-tick { font: 11px "IBM Plex Mono", monospace; fill: var(--rac-muted); }
 .mk-series { cursor: pointer; }
 .mk-series path { fill: none; stroke: var(--rac-muted); stroke-width: 1.5; opacity: 0.55; }
-.mk-series .mk-label { font: 11px "IBM Plex Sans", system-ui, sans-serif; fill: var(--rac-muted); }
+.mk-series .mk-label { font: 11px "Hanken Grotesk", system-ui, sans-serif; fill: var(--rac-muted); }
 .mk-series.is-on path { stroke: var(--rac-accent); stroke-width: 2.5; opacity: 1; }
 .mk-series.is-on .mk-label { fill: var(--rac-ink); font-weight: 600; }
 

@@ -96,7 +96,7 @@ body:has(#quarto-header.headroom--unpinned) .mx-sticky { top: 0; }
 .mx-key i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; margin-right: 7px; vertical-align: middle; }
 .mx-key i.dot { width: 10px; height: 10px; border: 0; border-radius: 50%; }
 .mx-chart text { font-family: "IBM Plex Mono", monospace; font-size: 12px; fill: var(--rac-night-muted); }
-.mx-chart .name { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; fill: var(--rac-night-ink); }
+.mx-chart .name { font-family: "Hanken Grotesk", sans-serif; font-size: 14px; fill: var(--rac-night-ink); }
 .mx-chart .val { fill: var(--rac-night-ink); font-weight: 500; }
 .mx-chart .grid { stroke: var(--rac-night-line); }
 .mx-chart .bar-sat { fill: var(--rac-accent); }
